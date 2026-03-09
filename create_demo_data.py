@@ -22,7 +22,7 @@ sys.path.insert(0, PROJECT_ROOT)
 def create_demo_data():
     """Create sample data for testing the dashboard and UI components."""
 
-    db_path = os.path.join(PROJECT_ROOT, "data_store", "studypilot.db")
+    db_path = os.path.join(PROJECT_ROOT, "data_store", "studyforge.db")
 
     if not os.path.exists(db_path):
         print("Error: Database not found. Please run main.py first to initialize the database.")

@@ -1486,6 +1486,9 @@ class ImportEngine:
         subtopics automatically.  Otherwise, all blocks go to the supplied
         topic/subtopic or the defaults (General / Uncategorized).
 
+        If both *topic_id* and *subtopic_id* are provided and are not defaults,
+        they take precedence over auto-tagging.
+
         Returns:
             Dict with keys: import_id, blocks_created, topics_created,
             subtopics_created.
@@ -1500,6 +1503,13 @@ class ImportEngine:
         target_topic_id = topic_id or 1  # General
         target_subtopic_id = subtopic_id or 1  # Uncategorized
 
+        # If user explicitly chose a subtopic (other than Uncategorized),
+        # we disable auto-tagging to ensure everything goes where they asked.
+        if subtopic_id is not None and subtopic_id != 1:
+            auto_tag = False
+            self._logger.info(MODULE_NAME, "_commit_blocks",
+                              f"Explicit subtopic {subtopic_id} provided. Disabling auto-tag.")
+
         if auto_tag:
             # Group blocks by detected headings
             current_topic_id = target_topic_id
@@ -1508,7 +1518,9 @@ class ImportEngine:
             for block in blocks:
                 if block.heading_text and block.heading_level:
                     if block.heading_level == 1:
-                        # Treat level-1 headings as topics
+                        # If user provided a topic, we might want to stay within it
+                        # but the PRD says auto-tag creates Topics.
+                        # We'll stick to PRD but try to reuse existing topics.
                         res = self._km.create_topic(block.heading_text, "", "#4A90D9")
                         if res.success:
                             current_topic_id = res.data

@@ -1088,6 +1088,51 @@ class StudyForgeApp(ctk.CTk):
         """Return the application-wide dependency context."""
         return self.ctx
 
+    def get_engine(self, name: str) -> Any:
+        """
+        Return the core engine instance for *name*.
+        Proxies to AppContext.
+        """
+        mapping = {
+            "db": self.ctx.db_manager,
+            "import": self.ctx.import_engine,
+            "knowledge": self.ctx.knowledge_manager,
+            "learning": self.ctx.learning_engine,
+            "book_reader": self.ctx.book_reader_engine,
+            "flashcard": self.ctx.flashcard_engine,
+            "practice": self.ctx.practice_engine,
+            "exam": self.ctx.exam_engine,
+            "ai_generator": self.ctx.ai_question_generator,
+            "diagnostics": self.ctx.diagnostics,
+            "debugger": self.ctx.debugger,
+            "backup": self.ctx.backup_manager,
+            "reset": self.ctx.reset_tool,
+            "analyzer": self.ctx.analyzer,
+            "questions": self.ctx.question_manager,
+            "question_cache": self.ctx.question_cache,
+            "summarizer": self.ctx.summarizer,
+            "search": self.ctx.search_engine,
+            "study_planner": self.ctx.study_planner,
+        }
+        return mapping.get(name)
+
+    def get_manager(self, name: str) -> Any:
+        """
+        Return the domain manager instance for *name*.
+        Proxies to AppContext.
+        """
+        mapping = {
+            "knowledge": self.ctx.knowledge_manager,
+            "questions": self.ctx.question_manager,
+            "settings": self.ctx.settings_manager,
+            "theme": self.ctx.theme_manager,
+            "logger": self.ctx.logger,
+            "db": self.ctx.db_manager,
+            "backup": self.ctx.backup_manager,
+            "schema": self.ctx.schema,
+        }
+        return mapping.get(name)
+
     # ======================================================================
     # Loading overlay
     # ======================================================================

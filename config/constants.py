@@ -34,7 +34,7 @@ MODULE_VERSION = "1.3.0"
 APP_NAME = "StudyPilot"
 APP_VERSION = "1.3.0"
 APP_DESCRIPTION = "Local Desktop Study & Knowledge Management System"
-DB_FILENAME = "studypilot.db"
+DB_FILENAME = "studyforge.db"
 DB_DIR = "data_store"
 BACKUP_DIR = "data_store/backups"
 IMPORTS_DIR = "data_store/imports"
@@ -507,7 +507,7 @@ DEFAULT_SETTINGS = {
         "description": "AI provider: off/local/openai/claude/gemini",
     },
     "ai_model": {
-        "value": "",
+        "value": "gemini-2.5-flash",
         "data_type": "str",
         "category": "ai",
         "description": "Selected AI model name",

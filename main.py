@@ -33,7 +33,6 @@ import importlib
 import importlib.util
 from pathlib import Path
 from datetime import datetime, date
-from dataclasses import dataclass, field
 from typing import Any, List, Optional, Dict
 
 # ─────────────────────────────────────────────────────────────────────
@@ -48,23 +47,12 @@ PROJECT_ROOT: Path = Path(__file__).resolve().parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from config.constants import Result
+
 # ─────────────────────────────────────────────────────────────────────
 # Minimum Python version
 # ─────────────────────────────────────────────────────────────────────
 _MIN_PYTHON = (3, 11)
-
-
-# ─────────────────────────────────────────────────────────────────────
-# Standardised Result dataclass (PRD §21.3)
-# ─────────────────────────────────────────────────────────────────────
-@dataclass
-class Result:
-    """Standardised return object for all operations."""
-    success: bool
-    data: Any = None
-    error: str = ""
-    error_code: str = ""
-    warnings: List[str] = field(default_factory=list)
 
 
 # ─────────────────────────────────────────────────────────────────────
@@ -411,7 +399,7 @@ def _recover_interrupted_sessions() -> List[dict]:
 
 def _get_system_info() -> Dict[str, str]:
     """Collect basic system info for diagnostics/logging."""
-    db_path = PROJECT_ROOT / "data_store" / "studypilot.db"
+    db_path = PROJECT_ROOT / "data_store" / "studyforge.db"
     db_size = round(db_path.stat().st_size / (1024 * 1024), 2) if db_path.exists() else 0.0
     return {
         "python_version": f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",
@@ -498,7 +486,7 @@ def startup_sequence() -> Result:
         try:
             from data.db_manager import DBManager
 
-            db_path = str(PROJECT_ROOT / "data_store" / "studypilot.db")
+            db_path = str(PROJECT_ROOT / "data_store" / "studyforge.db")
             _db_manager = DBManager(db_path)
             connect_result = _db_manager.connect()
 
@@ -712,7 +700,7 @@ def startup_sequence() -> Result:
         return Result(
             success=True,
             data={
-                "db_path": str(PROJECT_ROOT / "data_store" / "studypilot.db"),
+                "db_path": str(PROJECT_ROOT / "data_store" / "studyforge.db"),
                 "settings_count": loaded_count,
                 "theme": current_theme,
             },
@@ -1209,11 +1197,17 @@ def run_diagnostics_and_exit() -> None:
 
         data_list = result.data if isinstance(result.data, list) else [result.data]
         for diag in data_list:
-            if not isinstance(diag, dict):
+            # Handle both dataclass and dict
+            if hasattr(diag, "status"):
+                status = getattr(diag, "status", "unknown")
+                name = getattr(diag, "check_name", "unknown")
+                message = getattr(diag, "message", "")
+            elif isinstance(diag, dict):
+                status = diag.get("status", "unknown")
+                name = diag.get("check_name", "unknown")
+                message = diag.get("message", "")
+            else:
                 continue
-            status = diag.get("status", "unknown")
-            name = diag.get("check_name", "unknown")
-            message = diag.get("message", "")
 
             if status == "pass":
                 icon, pass_count = "✓", pass_count + 1
@@ -1374,7 +1368,7 @@ def main() -> None:
             print(f"\n  [ERROR] Startup failed: {startup_result.error}")
             print("\n  [ERROR] The application cannot continue.")
             print("  Try: python main.py --reset")
-            print("  Or delete data_store/studypilot.db and restart.")
+            print("  Or delete data_store/studyforge.db and restart.")
             shutdown()
             sys.exit(1)
 

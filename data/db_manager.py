@@ -85,7 +85,7 @@ class DBManager:
 
         Args:
             db_path: Full path to SQLite database file.
-                    If None, uses default: data_store/studypilot.db
+                    If None, uses default: data_store/studyforge.db
         """
         self._logger = get_logger()
         self._logger.debug(MODULE_NAME, "__init__", "Initializing DB Manager")
@@ -128,7 +128,7 @@ class DBManager:
 
         Side Effects:
             - Creates data_store/ directory if missing
-            - Creates studypilot.db file if missing
+            - Creates studyforge.db file if missing
             - Sets WAL journal mode
             - Enables foreign key constraints
         """

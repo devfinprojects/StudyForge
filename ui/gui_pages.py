@@ -29,8 +29,15 @@ managers, and navigation.
 import os
 import json
 import time
+import io
 import threading
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
+
+try:
+    from PIL import Image, ImageTk
+except ImportError:
+    Image = None
+    ImageTk = None
 
 try:
     import tkinter as tk
@@ -308,7 +315,7 @@ class DashboardPage(BasePage):
         """Pull fresh data from engines and update all dashboard widgets."""
         # Overall score
         try:
-            analyzer = self.app.ctx.analyzer if self.app and self.app.ctx else None
+            analyzer = self.app.get_engine("analyzer") if self.app else None
             if analyzer:
                 weak = analyzer.get_weak_areas(3)
                 if hasattr(weak, "data") and weak.data:
@@ -321,7 +328,7 @@ class DashboardPage(BasePage):
 
         # Score from recent exams
         try:
-            db = self.app.ctx.db_manager if self.app and self.app.ctx else None
+            db = self.app.get_engine("db") if self.app else None
             if db:
                 row = db.fetch_one(
                     "SELECT AVG(score) as avg_score FROM exam_sessions "
@@ -336,7 +343,7 @@ class DashboardPage(BasePage):
 
         # Streak
         try:
-            db = self.app.ctx.db_manager if self.app and self.app.ctx else None
+            db = self.app.get_engine("db") if self.app else None
             if db:
                 rows = db.fetch_all(
                     "SELECT date FROM study_streaks ORDER BY date DESC LIMIT 60", ()
@@ -348,7 +355,7 @@ class DashboardPage(BasePage):
 
         # Recommendation
         try:
-            planner = self.app.ctx.study_planner if self.app and self.app.ctx else None
+            planner = self.app.get_engine("study_planner") if self.app else None
             if planner:
                 plan = planner.generate_daily_plan()
                 if hasattr(plan, "data") and plan.data:
@@ -360,7 +367,7 @@ class DashboardPage(BasePage):
 
         # Reading progress
         try:
-            db = self.app.ctx.db_manager if self.app and self.app.ctx else None
+            db = self.app.get_engine("db") if self.app else None
             if db:
                 books = db.fetch_all(
                     "SELECT title, reading_pct FROM library_books ORDER BY last_read_at DESC LIMIT 5", ()
@@ -371,7 +378,7 @@ class DashboardPage(BasePage):
 
         # Recent activity
         try:
-            db = self.app.ctx.db_manager if self.app and self.app.ctx else None
+            db = self.app.get_engine("db") if self.app else None
             if db:
                 sessions = db.fetch_all(
                     "SELECT mode, score, started_at FROM exam_sessions "
@@ -536,8 +543,15 @@ class ImportPage(BasePage):
         self._topic_dd = ThemedDropdown(
             opts_card.body, label="Assign to Topic",
             values=["General"], default="General",
+            command=self._on_topic_change,
         )
         self._topic_dd.pack(fill="x", pady=(0, 6))
+
+        self._subtopic_dd = ThemedDropdown(
+            opts_card.body, label="Assign to Subtopic",
+            values=["Uncategorized"], default="Uncategorized",
+        )
+        self._subtopic_dd.pack(fill="x", pady=(0, 6))
 
         self._auto_tag_var = tk.BooleanVar(value=True)
         ctk.CTkCheckBox(
@@ -619,19 +633,42 @@ class ImportPage(BasePage):
 
     def _refresh_topics(self):
         try:
-            km = self.app.ctx.knowledge_manager if self.app and self.app.ctx else None
+            km = self.app.get_manager("knowledge") if self.app else None
             if km:
                 topics = km.get_all_topics()
                 if hasattr(topics, "__iter__"):
                     names = [t["name"] for t in topics if isinstance(t, dict)]
                     if names:
                         self._topic_dd.set_values(names, default=names[0])
+                        self._on_topic_change(names[0])
+        except Exception:
+            pass
+
+    def _on_topic_change(self, value: str):
+        try:
+            km = self.app.get_manager("knowledge") if self.app else None
+            if not km:
+                return
+            topics = km.get_all_topics()
+            tid = None
+            for t in topics:
+                if isinstance(t, dict) and t.get("name") == value:
+                    tid = t["id"]
+                    break
+            if tid is not None:
+                subs = km.get_subtopics(tid)
+                if hasattr(subs, "__iter__"):
+                    names = [s["name"] for s in subs if isinstance(s, dict)]
+                    if names:
+                        self._subtopic_dd.set_values(names, default=names[0])
+                    else:
+                        self._subtopic_dd.set_values(["(none)"], default="(none)")
         except Exception:
             pass
 
     def _refresh_history(self):
         try:
-            db = self.app.ctx.db_manager if self.app and self.app.ctx else None
+            db = self.app.get_manager("db") if self.app else None
             if db:
                 rows = db.fetch_all(
                     "SELECT file_name, file_type, status, content_blocks_created, "
@@ -661,13 +698,40 @@ class ImportPage(BasePage):
         self._progress_card.pack(fill="x", pady=(0, 12))
         self._cancel_flag = False
 
+        # Get selected topic and subtopic IDs
+        target_topic_id = None
+        target_subtopic_id = None
+        try:
+            km = self.app.get_manager("knowledge")
+            if km:
+                t_name = self._topic_dd.get_value()
+                s_name = self._subtopic_dd.get_value()
+
+                topics = km.get_all_topics()
+                for t in topics:
+                    if t["name"] == t_name:
+                        target_topic_id = t["id"]
+                        break
+
+                if target_topic_id is not None:
+                    subs = km.get_subtopics(target_topic_id)
+                    for s in subs:
+                        if s["name"] == s_name:
+                            target_subtopic_id = s["id"]
+                            break
+        except Exception:
+            pass
+
         def run_import():
             try:
-                engine = self.app.ctx.import_engine if self.app and self.app.ctx else None
+                engine = self.app.get_engine("import") if self.app else None
                 if engine:
                     result = engine.import_file(
                         self._selected_path,
-                        progress_callback=self._update_progress,
+                        topic_id=target_topic_id,
+                        subtopic_id=target_subtopic_id,
+                        auto_tag=self._auto_tag_var.get(),
+                        progress_cb=self._update_progress,
                     )
                     self.after(0, lambda: self._import_complete(result))
                 else:
@@ -770,7 +834,7 @@ class KnowledgePage(BasePage):
         for w in self._tree_frame.winfo_children():
             w.destroy()
         try:
-            km = self.app.ctx.knowledge_manager if self.app and self.app.ctx else None
+            km = self.app.get_manager("knowledge") if self.app else None
             if not km:
                 return
             topics = km.get_all_topics()
@@ -851,7 +915,7 @@ class KnowledgePage(BasePage):
         name = dialog.get_input()
         if name and name.strip():
             try:
-                km = self.app.ctx.knowledge_manager if self.app and self.app.ctx else None
+                km = self.app.get_manager("knowledge") if self.app else None
                 if km:
                     km.create_topic(name.strip())
                     self._refresh_tree()
@@ -1244,12 +1308,28 @@ class BookReaderPage(BasePage):
         ThemedButton(nav, text="Next →", variant="secondary", width=80, height=32,
                      command=self._next_page).pack(side="left")
 
+        ctk.CTkCheckBox(
+            nav, text="Marker Mode", variable=self._marker_mode,
+            font=ctk.CTkFont(size=12), text_color=_color("text_primary"),
+            fg_color=_color("accent_primary"), border_color=_color("border"),
+        ).pack(side="left", padx=20)
+
         ThemedButton(nav, text="Back to Library", variant="ghost", width=130, height=32,
                      command=self._back_to_library).pack(side="right")
+
+        # Marker bindings
+        self._page_canvas.bind("<Button-1>", self._on_canvas_press)
+        self._page_canvas.bind("<B1-Motion>", self._on_canvas_drag)
+        self._page_canvas.bind("<ButtonRelease-1>", self._on_canvas_release)
 
         self._current_book_id = None
         self._current_page = 1
         self._total_pages = 0
+        self._page_image = None
+        self._zoom_factor = 1.0
+        self._marker_mode = tk.BooleanVar(value=False)
+        self._selection_start = None
+        self._selection_rect = None
 
     def on_show(self):
         super().on_show()
@@ -1344,17 +1424,71 @@ class BookReaderPage(BasePage):
             if self.app:
                 self.app.show_notification(f"Error opening book: {exc}", "error")
 
+    def _on_canvas_press(self, event):
+        if not self._marker_mode.get():
+            return
+        self._selection_start = (event.x, event.y)
+        # Create a temporary rectangle if page_canvas was a Canvas,
+        # but it's a Label. This is tricky.
+        # Let's see if we can use a Canvas instead for the page rendering.
+
+    def _on_canvas_drag(self, event):
+        if not self._marker_mode.get() or not self._selection_start:
+            return
+        # Visual feedback would require a Canvas
+
+    def _on_canvas_release(self, event):
+        if not self._marker_mode.get() or not self._selection_start:
+            return
+
+        end_x, end_y = event.x, event.y
+        start_x, start_y = self._selection_start
+
+        # Simple highlight logic: send coordinates to backend
+        try:
+            br = self.app.get_engine("book_reader")
+            if br and self._current_book_id:
+                # Mock coordinates
+                pos = {"x": min(start_x, end_x), "y": min(start_y, end_y),
+                       "w": abs(end_x - start_x), "h": abs(end_y - start_y)}
+                br.add_annotation(
+                    self._current_book_id, self._current_page,
+                    "highlight", content="User Highlight",
+                    position=pos, color="#FFFF00"
+                )
+                self.app.show_notification("Highlight added", "success")
+        except Exception as exc:
+            self.app.show_notification(f"Highlight failed: {exc}", "error")
+
+        self._selection_start = None
+
     def _render_page(self):
         self._page_label.configure(text=f"Page {self._current_page}/{self._total_pages}")
         try:
             br = self.app.get_engine("book_reader") if self.app else None
-            if br:
-                br.save_position(self._current_book_id, self._current_page)
+            if not br:
+                return
+
+            br.save_position(self._current_book_id, self._current_page)
+
+            # Use open_book instead of get_page to get metadata and image
+            # but since we already have book_id, let's use a more direct way if needed.
+            # Actually, get_page returns bytes.
+            img_bytes = br.get_page(self._current_book_id, self._current_page)
+
+            if img_bytes and Image:
+                img = Image.open(io.BytesIO(img_bytes))
+                ctk_img = ctk.CTkImage(light_image=img, dark_image=img, size=(img.width, img.height))
+                self._page_canvas.configure(image=ctk_img, text="")
+                self._page_image = ctk_img # keep reference
+            else:
                 self._page_canvas.configure(
-                    text=f"📄 Page {self._current_page}\n\n[PDF page rendered here]"
+                    text=f"📄 Page {self._current_page}\n\n[Could not render PDF page]",
+                    image=None
                 )
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"Error rendering page: {exc}")
+            self._page_canvas.configure(text=f"Error: {exc}", image=None)
 
     def _next_page(self):
         if self._current_page < self._total_pages:
