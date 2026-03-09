@@ -1,0 +1,51 @@
+
+  ╔══════════════════════════════════════════════════════╗
+  ║                  STUDYFORGE v1.3.0                  ║
+  ║     Local Desktop Study & Knowledge Management      ║
+  ╠══════════════════════════════════════════════════════╣
+  ║   Started : 2026-03-09 14:15:49                      ║
+  ║   Python  : 3.12.12                                  ║
+  ║   Mode    : GUI                                      ║
+  ║   Platform: linux                                    ║
+  ╚══════════════════════════════════════════════════════╝
+
+  [ℹ] Starting initialization sequence...
+
+  [ℹ] Creating directories...
+  [✓] Directories verified
+  [ℹ] Initializing logger...
+[2m[2026-03-09T14:15:49][0m [36m[1m[DEBUG   ][0m [2m[logger.__init__][0m StudyPilot Logger initialized (console-only mode)
+  [✓] Logger ready (AppLogger, console mode)
+[2m[2026-03-09T14:15:49][0m [32m[1m[INFO    ][0m [2m[main.startup_sequence][0m Starting StudyForge initialization
+  [ℹ] Connecting to database...
+[2m[2026-03-09T14:15:49][0m [36m[1m[DEBUG   ][0m [2m[logger.__init__][0m StudyPilot Logger initialized (console-only mode)
+[2m[2026-03-09T14:15:49][0m [32m[1m[INFO    ][0m [2m[db_manager.connect][0m Connected to existing database: /app/data_store/studypilot.db
+[2m[2026-03-09T14:15:49][0m [32m[1m[INFO    ][0m [2m[main.startup_sequence][0m Database connected: /app/data_store/studypilot.db
+  [✓] Database connected
+  [ℹ] Verifying database schema...
+[2m[2026-03-09T14:15:49][0m [32m[1m[INFO    ][0m [2m[schema.create_all_tables][0m All 18 tables ready: 0 created, 18 already existed
+[2m[2026-03-09T14:15:49][0m [32m[1m[INFO    ][0m [2m[main.startup_sequence][0m Schema verified - all tables present
+  [✓] Schema verified (module-level functions)
+  [ℹ] Loading settings...
+[2m[2026-03-09T14:15:49][0m [32m[1m[INFO    ][0m [2m[settings_manager.load_all_settings][0m Settings loaded: 50 total, 0 missing defaults inserted
+[2m[2026-03-09T14:15:49][0m [32m[1m[INFO    ][0m [2m[main.startup_sequence][0m Settings loaded: 50 keys
+  [✓] Settings loaded (50 keys)
+  [ℹ] Initializing theme...
+[2m[2026-03-09T14:15:49][0m [32m[1m[INFO    ][0m [2m[theme_manager.load_theme][0m Theme loaded: dark → light
+[2m[2026-03-09T14:15:49][0m [32m[1m[INFO    ][0m [2m[main.startup_sequence][0m Theme ready: light
+  [✓] Theme initialized (light)
+  [ℹ] Initializing backup system...
+[2m[2026-03-09T14:15:49][0m [32m[1m[INFO    ][0m [2m[main.startup_sequence][0m Backup system ready (module-level)
+  [✓] Backup system ready
+  [ℹ] Initializing diagnostics...
+[2m[2026-03-09T14:15:49][0m [32m[1m[INFO    ][0m [2m[main.startup_sequence][0m DiagnosticsRunner ready
+  [✓] Diagnostics ready (DiagnosticsRunner)
+[2m[2026-03-09T14:15:49][0m [32m[1m[INFO    ][0m [2m[main.startup_sequence][0m StudyForge initialization completed successfully
+  [✓] All core systems initialized
+
+[2m[2026-03-09T14:15:49][0m [32m[1m[INFO    ][0m [2m[main.run_diagnostics_and_exit][0m Running diagnostics
+  [ERROR] Diagnostics failed: Unknown
+[2m[2026-03-09T14:15:50][0m [32m[1m[INFO    ][0m [2m[main.shutdown][0m Application shutdown initiated
+[2m[2026-03-09T14:15:50][0m [32m[1m[INFO    ][0m [2m[db_manager.disconnect][0m Database connection closed
+[2m[2026-03-09T14:15:50][0m [32m[1m[INFO    ][0m [2m[main.shutdown][0m Application shutdown complete
+  [✓] Application shutdown complete

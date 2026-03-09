@@ -34,6 +34,7 @@ from config.constants import (
     TABLE_NAMES,
     APP_NAME,
     APP_VERSION,
+    Result,
 )
 
 
@@ -42,70 +43,6 @@ from config.constants import (
 # ============================================================
 MODULE_NAME = "logger"
 MODULE_ID = "M32"
-
-
-# ============================================================
-# RESULT DATACLASS (Used by ALL modules)
-# ============================================================
-
-@dataclass
-class Result:
-    """
-    Standardized return object for all operations across StudyPilot.
-
-    Every function that performs an operation (create, update, delete,
-    import, export, etc.) returns a Result object. Pure getters may
-    return raw data directly.
-
-    Attributes:
-        success: Whether the operation completed successfully.
-        data: The return data (any type). None if no data to return.
-        error: Human-readable error message. Empty string if no error.
-        error_code: Machine-readable error code from ERROR_CODES. Empty if no error.
-        warnings: List of non-fatal warning messages.
-
-    Usage:
-        result = some_operation()
-        if result.success:
-            process(result.data)
-        else:
-            handle_error(result.error, result.error_code)
-    """
-    success: bool
-    data: Any = None
-    error: str = ""
-    error_code: str = ""
-    warnings: List[str] = field(default_factory=list)
-
-    def __str__(self) -> str:
-        """Human-readable string representation."""
-        if self.success:
-            warning_str = f" (warnings: {len(self.warnings)})" if self.warnings else ""
-            return f"Result(success=True{warning_str})"
-        else:
-            return f"Result(success=False, error='{self.error}', code='{self.error_code}')"
-
-    def __repr__(self) -> str:
-        """Detailed representation for debugging."""
-        return (
-            f"Result(success={self.success}, data={type(self.data).__name__}, "
-            f"error='{self.error}', error_code='{self.error_code}', "
-            f"warnings={self.warnings})"
-        )
-
-    def add_warning(self, warning: str) -> None:
-        """
-        Add a warning message to the result.
-
-        Args:
-            warning: Warning message string to add.
-        """
-        self.warnings.append(warning)
-
-    @property
-    def has_warnings(self) -> bool:
-        """Check if result has any warnings."""
-        return len(self.warnings) > 0
 
 
 # ============================================================

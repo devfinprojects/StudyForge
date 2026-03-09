@@ -120,7 +120,7 @@ DEFAULT_MODELS: Dict[str, str] = {
     "local": "llama3",
     "openai": "gpt-3.5-turbo",
     "claude": "claude-3-haiku-20240307",
-    "gemini": "gemini-pro",
+    "gemini": "gemini-2.5-flash",
 }
 
 # Machine-specific salt for API key encryption

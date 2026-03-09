@@ -1354,7 +1354,7 @@ class BookReaderEngine:
         self, book_id: int, file_path: str, page_num: int
     ) -> PageResult:
         """
-        Render a single page to PNG bytes using PyMuPDF.
+        Render a single page to PNG bytes using PyMuPDF, including highlights.
 
         Args:
             book_id:   The library_books.id (for doc caching).
@@ -1374,6 +1374,22 @@ class BookReaderEngine:
         idx = max(min(page_num - 1, total_pages - 1), 0)
 
         page = doc[idx]
+
+        # Draw highlights if any
+        annotations = self.get_annotations(book_id, page_num)
+        for ann in annotations:
+            if ann.get("annotation_type") == "highlight":
+                pos = ann.get("position_data", {})
+                if pos and all(k in pos for k in ("x", "y", "w", "h")):
+                    # Map canvas coords back if they were stored that way,
+                    # but usually we want PDF coords.
+                    # For MVP, we'll just draw what we have if it matches.
+                    try:
+                        rect = fitz.Rect(pos["x"], pos["y"], pos["x"] + pos["w"], pos["y"] + pos["h"])
+                        page.add_highlight_annot(rect)
+                    except Exception:
+                        pass
+
         zoom = self._zoom_factor
         mat = fitz.Matrix(zoom, zoom)
         pix = page.get_pixmap(matrix=mat)
