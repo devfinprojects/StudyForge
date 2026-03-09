@@ -1,0 +1,48 @@
+============================================================
+STUDYFORGE DIAGNOSTIC TEST
+============================================================
+
+--- Testing imports ---
+  [OK] import tkinter
+  [OK] import customtkinter
+
+--- Testing module imports ---
+  [OK] tools.logger
+  [OK] data.db_manager
+  [OK] data.schema
+  [OK] config.settings_manager
+  [OK] config.constants
+
+--- Testing UI imports ---
+  [OK] ui.theme_manager
+  [OK] ui.gui_components
+
+--- Testing gui_pages import ---
+  [OK] All gui_pages classes imported
+
+--- Testing gui_dialogs import ---
+  [OK] All gui_dialogs classes imported
+
+--- Testing gui_app import ---
+  [OK] StudyForgeApp and AppContext imported
+
+--- Testing startup_sequence ---
+  [OK] startup_sequence succeeded: {'db_path': 'D:\\StudyPilot\\studyforge\\data_store\\studypilot.db', 'settings_count': 50, 'theme': 'light'}
+
+--- Testing AppContext population ---
+  Context valid: False
+  Missing attributes: ['backup_manager', 'knowledge_manager', 'question_manager', 'question_cache', 'import_engine', 'learning_engine', 'book_reader_engine', 'flashcard_engine', 'practice_engine', 'exam_engine', 'analyzer', 'study_planner']
+
+--- Testing StudyForgeApp.get_engine ---
+  [WARN] StudyForgeApp.get_engine does NOT exist
+  DashboardPage._refresh_data() calls self.app.get_engine('analyzer') etc
+
+--- Checking theme_manager ---
+  ThemeManager instance: <class 'ui.theme_manager.ThemeManager'>
+  get_color('bg_primary') = #f9fafb
+  get_color('sidebar_bg') = #e5e7eb
+
+============================================================
+ERRORS FOUND: 1
+  * StudyForgeApp missing get_engine method
+============================================================

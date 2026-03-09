@@ -1,0 +1,18 @@
+PASS: tkinter
+PASS: customtkinter
+PASS: tools.logger
+PASS: data.db_manager
+PASS: data.schema
+PASS: config.settings_manager
+PASS: config.constants
+PASS: ui.theme_manager
+PASS: ui.gui_components
+PASS: gui_pages all classes
+PASS: gui_dialogs all classes
+PASS: gui_app
+PASS: startup -> {'db_path': 'D:\\StudyPilot\\studyforge\\data_store\\studypilot.db', 'settings_count': 50, 'theme': 'light'}
+CONTEXT_VALID: False
+CONTEXT_MISSING: ['backup_manager', 'knowledge_manager', 'question_manager', 'question_cache', 'import_engine', 'learning_engine', 'book_reader_engine', 'flashcard_engine', 'practice_engine', 'exam_engine', 'analyzer', 'study_planner']
+HAS_GET_ENGINE: False
+THEME_bg_primary: #f9fafb
+THEME_sidebar_bg: #e5e7eb

@@ -1,0 +1,548 @@
+StudyForge Diagnostic Report
+Generated: 2026-03-08T02:18:04.731007
+Total: 543 | Pass: 517 | Fail: 0 | Warn: 26 | Skip: 0
+======================================================================
+
+[PASS] [1-FileStructure] dir:config: Directory exists: config
+[PASS] [1-FileStructure] dir:core: Directory exists: core
+[PASS] [1-FileStructure] dir:intelligence: Directory exists: intelligence
+[PASS] [1-FileStructure] dir:data: Directory exists: data
+[PASS] [1-FileStructure] dir:ui: Directory exists: ui
+[PASS] [1-FileStructure] dir:tools: Directory exists: tools
+[PASS] [1-FileStructure] dir:cache: Directory exists: cache
+[PASS] [1-FileStructure] dir:docs: Directory exists: docs
+[PASS] [1-FileStructure] dir:data_store: Directory exists: data_store
+[PASS] [1-FileStructure] dir:data_store/backups: Directory exists: data_store/backups
+[PASS] [1-FileStructure] dir:data_store/imports: Directory exists: data_store/imports
+[PASS] [1-FileStructure] file:M01: main.py exists (57,055B)
+[PASS] [1-FileStructure] file:M02: config/settings_manager.py exists (38,864B)
+[PASS] [1-FileStructure] file:M03: config/constants.py exists (48,846B)
+[PASS] [1-FileStructure] file:M04: core/import_engine.py exists (65,181B)
+[PASS] [1-FileStructure] file:M05: core/knowledge_manager.py exists (63,199B)
+[PASS] [1-FileStructure] file:M06: core/question_manager.py exists (59,796B)
+[PASS] [1-FileStructure] file:M07: core/exam_engine.py exists (74,807B)
+[PASS] [1-FileStructure] file:M08: core/practice_engine.py exists (69,339B)
+[PASS] [1-FileStructure] file:M09: core/learning_engine.py exists (53,529B)
+[PASS] [1-FileStructure] file:M10: core/book_reader_engine.py exists (49,564B)
+[PASS] [1-FileStructure] file:M11: core/flashcard_engine.py exists (55,554B)
+[PASS] [1-FileStructure] file:M12: intelligence/question_generator.py exists (47,381B)
+[PASS] [1-FileStructure] file:M13: intelligence/ai_question_generator.py exists (64,333B)
+[PASS] [1-FileStructure] file:M14: intelligence/summarizer.py exists (34,015B)
+[PASS] [1-FileStructure] file:M15: intelligence/analyzer.py exists (72,353B)
+[PASS] [1-FileStructure] file:M16: intelligence/search_engine.py exists (64,970B)
+[PASS] [1-FileStructure] file:M17: intelligence/concept_extractor.py exists (58,583B)
+[PASS] [1-FileStructure] file:M18: intelligence/study_planner.py exists (55,354B)
+[PASS] [1-FileStructure] file:M19: intelligence/cross_reference_engine.py exists (61,953B)
+[PASS] [1-FileStructure] file:M20: data/db_manager.py exists (35,084B)
+[PASS] [1-FileStructure] file:M21: data/schema.py exists (34,313B)
+[PASS] [1-FileStructure] file:M22: data/backup_manager.py exists (37,674B)
+[PASS] [1-FileStructure] file:M23: ui/gui_app.py exists (52,589B)
+[PASS] [1-FileStructure] file:M24: ui/gui_pages.py exists (103,610B)
+[PASS] [1-FileStructure] file:M25: ui/gui_components.py exists (68,929B)
+[PASS] [1-FileStructure] file:M26: ui/gui_dialogs.py exists (68,176B)
+[PASS] [1-FileStructure] file:M27: ui/cli_app.py exists (65,298B)
+[PASS] [1-FileStructure] file:M28: ui/theme_manager.py exists (29,834B)
+[PASS] [1-FileStructure] file:M29: tools/diagnostics.py exists (56,136B)
+[PASS] [1-FileStructure] file:M30: tools/debugger.py exists (75,327B)
+[PASS] [1-FileStructure] file:M31: tools/reset.py exists (48,139B)
+[PASS] [1-FileStructure] file:M32: tools/logger.py exists (32,882B)
+[PASS] [1-FileStructure] file:M33: cache/question_cache.py exists (46,168B)
+[PASS] [1-FileStructure] init:config/__init__.py: config/__init__.py exists
+[PASS] [1-FileStructure] init:core/__init__.py: core/__init__.py exists
+[PASS] [1-FileStructure] init:intelligence/__init__.py: intelligence/__init__.py exists
+[PASS] [1-FileStructure] init:data/__init__.py: data/__init__.py exists
+[PASS] [1-FileStructure] init:ui/__init__.py: ui/__init__.py exists
+[PASS] [1-FileStructure] init:tools/__init__.py: tools/__init__.py exists
+[PASS] [1-FileStructure] init:cache/__init__.py: cache/__init__.py exists
+[PASS] [2-Dependencies] python_version: Python 3.11.9
+[PASS] [2-Dependencies] pkg:customtkinter: customtkinter 5.2.2 (>= 5.2.0)
+[PASS] [2-Dependencies] pkg:typer: typer 0.24.1 (>= 0.9.0)
+[PASS] [2-Dependencies] pkg:rich: rich 14.3.3 (>= 13.0.0)
+[PASS] [2-Dependencies] pkg:PyMuPDF: PyMuPDF 1.27.1 (>= 1.23.0)
+[PASS] [2-Dependencies] pkg:openpyxl: openpyxl 3.1.5 (>= 3.1.0)
+[PASS] [2-Dependencies] pkg:xlrd: xlrd 2.0.2 (>= 2.0.0)
+[PASS] [2-Dependencies] pkg:markdown-it-py: markdown-it-py 4.0.0 (>= 3.0.0)
+[PASS] [2-Dependencies] pkg:spacy: spacy 3.8.11 (>= 3.7.0)
+[PASS] [2-Dependencies] pkg:thefuzz: thefuzz 0.22.1 (>= 0.20.0)
+[PASS] [2-Dependencies] pkg:scikit-learn: scikit-learn 1.8.0 (>= 1.3.0)
+[PASS] [2-Dependencies] pkg:ollama: ollama 0.6.1 (>= 0.2.0)
+[PASS] [2-Dependencies] pkg:openai: openai 2.26.0 (>= 1.0.0)
+[PASS] [2-Dependencies] pkg:anthropic: anthropic 0.84.0 (>= 0.18.0)
+[PASS] [2-Dependencies] pkg:google-generativeai: google-generativeai 0.8.6 (>= 0.4.0)
+[PASS] [2-Dependencies] pkg:matplotlib: matplotlib 3.10.8 (>= 3.8.0)
+[PASS] [2-Dependencies] pkg:cryptography: cryptography 46.0.5 (>= 41.0.0)
+[PASS] [2-Dependencies] pkg:Pillow: Pillow 12.1.1 (>= 10.0.0)
+[PASS] [2-Dependencies] pkg:python-Levenshtein: python-Levenshtein 0.27.3 (>= 0.21.0)
+[PASS] [2-Dependencies] spacy_model: en_core_web_sm loaded successfully
+[PASS] [3-ModuleImports] import:M03: config.constants imported OK
+[PASS] [3-ModuleImports] import:M32: tools.logger imported OK
+[PASS] [3-ModuleImports] import:M20: data.db_manager imported OK
+[PASS] [3-ModuleImports] import:M21: data.schema imported OK
+[PASS] [3-ModuleImports] import:M02: config.settings_manager imported OK
+[PASS] [3-ModuleImports] import:M28: ui.theme_manager imported OK
+[PASS] [3-ModuleImports] import:M22: data.backup_manager imported OK
+[PASS] [3-ModuleImports] import:M05: core.knowledge_manager imported OK
+[PASS] [3-ModuleImports] import:M06: core.question_manager imported OK
+[PASS] [3-ModuleImports] import:M33: cache.question_cache imported OK
+[PASS] [3-ModuleImports] import:M04: core.import_engine imported OK
+[PASS] [3-ModuleImports] import:M09: core.learning_engine imported OK
+[PASS] [3-ModuleImports] import:M10: core.book_reader_engine imported OK
+[PASS] [3-ModuleImports] import:M11: core.flashcard_engine imported OK
+[PASS] [3-ModuleImports] import:M08: core.practice_engine imported OK
+[PASS] [3-ModuleImports] import:M07: core.exam_engine imported OK
+[PASS] [3-ModuleImports] import:M12: intelligence.question_generator imported OK
+[PASS] [3-ModuleImports] import:M13: intelligence.ai_question_generator imported OK
+[PASS] [3-ModuleImports] import:M14: intelligence.summarizer imported OK
+[PASS] [3-ModuleImports] import:M15: intelligence.analyzer imported OK
+[PASS] [3-ModuleImports] import:M16: intelligence.search_engine imported OK
+[PASS] [3-ModuleImports] import:M17: intelligence.concept_extractor imported OK
+[PASS] [3-ModuleImports] import:M18: intelligence.study_planner imported OK
+[PASS] [3-ModuleImports] import:M19: intelligence.cross_reference_engine imported OK
+[PASS] [3-ModuleImports] import:M29: tools.diagnostics imported OK
+[PASS] [3-ModuleImports] import:M30: tools.debugger imported OK
+[PASS] [3-ModuleImports] import:M31: tools.reset imported OK
+[PASS] [3-ModuleImports] import:M25: ui.gui_components imported OK
+[PASS] [3-ModuleImports] import:M26: ui.gui_dialogs imported OK
+[PASS] [3-ModuleImports] import:M24: ui.gui_pages imported OK
+[PASS] [3-ModuleImports] import:M23: ui.gui_app imported OK
+[PASS] [3-ModuleImports] import:M27: ui.cli_app imported OK
+[PASS] [3-ModuleImports] import:M01: main.py compiles OK
+[PASS] [4-Classes] class:M20.DBManager: DBManager found in M20
+[PASS] [4-Classes] class:M02.SettingsManager: SettingsManager found in M02
+[PASS] [4-Classes] class:M05.KnowledgeManager: KnowledgeManager found in M05
+[PASS] [4-Classes] class:M06.QuestionManager: QuestionManager found in M06
+[PASS] [4-Classes] class:M07.ExamEngine: ExamEngine found in M07
+[PASS] [4-Classes] class:M08.PracticeEngine: PracticeEngine found in M08
+[PASS] [4-Classes] class:M09.LearningEngine: LearningEngine found in M09
+[PASS] [4-Classes] class:M10.BookReaderEngine: BookReaderEngine found in M10
+[PASS] [4-Classes] class:M11.FlashcardEngine: FlashcardEngine found in M11
+[PASS] [4-Classes] class:M04.ImportEngine: ImportEngine found in M04
+[PASS] [4-Classes] class:M12.QuestionGenerator: QuestionGenerator found in M12
+[PASS] [4-Classes] class:M13.AIQuestionGenerator: AIQuestionGenerator found in M13
+[PASS] [4-Classes] class:M14.Summarizer: Summarizer found in M14
+[PASS] [4-Classes] class:M15.Analyzer: Analyzer found in M15
+[PASS] [4-Classes] class:M16.SearchEngine: SearchEngine found in M16
+[PASS] [4-Classes] class:M17.ConceptExtractor: ConceptExtractor found in M17
+[PASS] [4-Classes] class:M18.StudyPlanner: StudyPlanner found in M18
+[PASS] [4-Classes] class:M19.CrossReferenceEngine: CrossReferenceEngine found in M19
+[PASS] [4-Classes] class:M22.BackupManager: BackupManager found in M22
+[PASS] [4-Classes] class:M28.ThemeManager: ThemeManager found in M28
+[PASS] [4-Classes] class:M29.Diagnostics: Diagnostics found in M29
+[PASS] [4-Classes] class:M30.Debugger: Debugger found in M30
+[PASS] [4-Classes] class:M31.ResetTool: ResetTool found in M31
+[PASS] [4-Classes] class:M32.AppLogger: AppLogger found in M32
+[PASS] [4-Classes] class:M33.QuestionCache: QuestionCache found in M33
+[PASS] [4-Classes] class:M23.StudyForgeApp: StudyForgeApp found in M23
+[PASS] [4-Classes] class:M23.AppContext: AppContext found in M23
+[PASS] [4-Classes] class:M27.CLIContext: CLIContext found in M27
+[PASS] [5-Functions] func:M02.load_all_settings: load_all_settings() found in SettingsManager
+[PASS] [5-Functions] func:M02.get_setting: get_setting() found in SettingsManager
+[PASS] [5-Functions] func:M02.set_setting: set_setting() found in SettingsManager
+[PASS] [5-Functions] func:M02.get_all_by_category: get_all_by_category() found in SettingsManager
+[PASS] [5-Functions] func:M02.reset_to_defaults: reset_to_defaults() found in SettingsManager
+[PASS] [5-Functions] func:M02.collect_wizard_settings: collect_wizard_settings() found in SettingsManager
+[PASS] [5-Functions] func:M02.validate_setting: validate_setting() found in SettingsManager
+[PASS] [5-Functions] func:M02.export_settings: export_settings() found in SettingsManager
+[PASS] [5-Functions] func:M02.import_settings: import_settings() found in SettingsManager
+[PASS] [5-Functions] func:M04.import_file: import_file() found in ImportEngine
+[PASS] [5-Functions] func:M04.validate_file: validate_file() found in ImportEngine
+[PASS] [5-Functions] func:M04.compute_file_hash: compute_file_hash() found in ImportEngine
+[PASS] [5-Functions] func:M04.check_duplicate: check_duplicate() found in ImportEngine
+[PASS] [5-Functions] func:M04.detect_file_type: detect_file_type() found in ImportEngine
+[PASS] [5-Functions] func:M04.parse_pdf: parse_pdf() found in ImportEngine
+[PASS] [5-Functions] func:M04.parse_xlsx: parse_xlsx() found in ImportEngine
+[PASS] [5-Functions] func:M04.parse_xls: parse_xls() found in ImportEngine
+[PASS] [5-Functions] func:M04.parse_csv: parse_csv() found in ImportEngine
+[PASS] [5-Functions] func:M04.parse_txt: parse_txt() found in ImportEngine
+[PASS] [5-Functions] func:M04.parse_md: parse_md() found in ImportEngine
+[PASS] [5-Functions] func:M04.parse_json: parse_json() found in ImportEngine
+[PASS] [5-Functions] func:M04.split_content: split_content() found in ImportEngine
+[PASS] [5-Functions] func:M04.cancel_import: cancel_import() found in ImportEngine
+[PASS] [5-Functions] func:M04.resume_import: resume_import() found in ImportEngine
+[PASS] [5-Functions] func:M04.batch_import: batch_import() found in ImportEngine
+[PASS] [5-Functions] func:M05.create_topic: create_topic() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.update_topic: update_topic() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.delete_topic: delete_topic() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.get_all_topics: get_all_topics() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.get_topic: get_topic() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.create_subtopic: create_subtopic() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.update_subtopic: update_subtopic() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.delete_subtopic: delete_subtopic() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.move_subtopic: move_subtopic() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.merge_subtopics: merge_subtopics() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.split_subtopic: split_subtopic() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.get_subtopics: get_subtopics() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.create_content_block: create_content_block() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.update_content_block: update_content_block() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.delete_content_block: delete_content_block() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.search_content: search_content() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.tag_content: tag_content() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.mark_content_read: mark_content_read() found in KnowledgeManager
+[PASS] [5-Functions] func:M05.mark_content_understood: mark_content_understood() found in KnowledgeManager
+[PASS] [5-Functions] func:M06.create_question: create_question() found in QuestionManager
+[PASS] [5-Functions] func:M06.bulk_import_questions: bulk_import_questions() found in QuestionManager
+[PASS] [5-Functions] func:M06.update_question: update_question() found in QuestionManager
+[PASS] [5-Functions] func:M06.delete_question: delete_question() found in QuestionManager
+[PASS] [5-Functions] func:M06.archive_question: archive_question() found in QuestionManager
+[PASS] [5-Functions] func:M06.toggle_bookmark: toggle_bookmark() found in QuestionManager
+[PASS] [5-Functions] func:M06.get_questions: get_questions() found in QuestionManager
+[PASS] [5-Functions] func:M06.get_question: get_question() found in QuestionManager
+[PASS] [5-Functions] func:M06.update_question_stats: update_question_stats() found in QuestionManager
+[PASS] [5-Functions] func:M06.update_leitner_box: update_leitner_box() found in QuestionManager
+[PASS] [5-Functions] func:M06.get_due_for_review: get_due_for_review() found in QuestionManager
+[PASS] [5-Functions] func:M06.get_question_count: get_question_count() found in QuestionManager
+[PASS] [5-Functions] func:M06.check_answer: check_answer() found in QuestionManager
+[PASS] [5-Functions] func:M07.create_exam_session: create_exam_session() found in ExamEngine
+[PASS] [5-Functions] func:M07.get_next_question: get_next_question() found in ExamEngine
+[PASS] [5-Functions] func:M07.submit_answer: submit_answer() found in ExamEngine
+[PASS] [5-Functions] func:M07.submit_exam: submit_exam() found in ExamEngine
+[PASS] [5-Functions] func:M07.get_exam_result: get_exam_result() found in ExamEngine
+[PASS] [5-Functions] func:M07.abandon_exam: abandon_exam() found in ExamEngine
+[PASS] [5-Functions] func:M07.check_time_remaining: check_time_remaining() found in ExamEngine
+[PASS] [5-Functions] func:M08.create_practice_session: create_practice_session() found in PracticeEngine
+[PASS] [5-Functions] func:M08.get_next_question: get_next_question() found in PracticeEngine
+[PASS] [5-Functions] func:M08.submit_answer: submit_answer() found in PracticeEngine
+[PASS] [5-Functions] func:M08.get_hint: get_hint() found in PracticeEngine
+[PASS] [5-Functions] func:M08.get_practice_result: get_practice_result() found in PracticeEngine
+[PASS] [5-Functions] func:M08.get_wrong_answers: get_wrong_answers() found in PracticeEngine
+[PASS] [5-Functions] func:M09.get_learning_topics: get_learning_topics() found in LearningEngine
+[PASS] [5-Functions] func:M09.get_learning_subtopics: get_learning_subtopics() found in LearningEngine
+[PASS] [5-Functions] func:M09.get_content_sequence: get_content_sequence() found in LearningEngine
+[PASS] [5-Functions] func:M09.mark_block_read: mark_block_read() found in LearningEngine
+[PASS] [5-Functions] func:M09.mark_block_understood: mark_block_understood() found in LearningEngine
+[PASS] [5-Functions] func:M09.get_reading_time_estimate: get_reading_time_estimate() found in LearningEngine
+[PASS] [5-Functions] func:M09.get_learning_progress: get_learning_progress() found in KnowledgeManager
+[PASS] [5-Functions] func:M10.add_book: add_book() found in BookReaderEngine
+[PASS] [5-Functions] func:M10.remove_book: remove_book() found in BookReaderEngine
+[PASS] [5-Functions] func:M10.get_library: get_library() found in BookReaderEngine
+[PASS] [5-Functions] func:M10.get_book: get_book() found in BookReaderEngine
+[PASS] [5-Functions] func:M10.open_book: open_book() found in BookReaderEngine
+[PASS] [5-Functions] func:M10.get_page: get_page() found in BookReaderEngine
+[PASS] [5-Functions] func:M10.save_position: save_position() found in BookReaderEngine
+[PASS] [5-Functions] func:M10.add_annotation: add_annotation() found in BookReaderEngine
+[PASS] [5-Functions] func:M10.get_annotations: get_annotations() found in BookReaderEngine
+[PASS] [5-Functions] func:M10.delete_annotation: delete_annotation() found in BookReaderEngine
+[PASS] [5-Functions] func:M10.send_to_knowledge_base: send_to_knowledge_base() found in BookReaderEngine
+[PASS] [5-Functions] func:M10.search_in_book: search_in_book() found in BookReaderEngine
+[PASS] [5-Functions] func:M11.create_flashcard_session: create_flashcard_session() found in FlashcardEngine
+[PASS] [5-Functions] func:M11.get_next_card: get_next_card() found in FlashcardEngine
+[PASS] [5-Functions] func:M11.rate_card: rate_card() found in FlashcardEngine
+[PASS] [5-Functions] func:M11.get_session_summary: get_session_summary() found in FlashcardEngine
+[PASS] [5-Functions] func:M11.get_missed_cards: get_missed_cards() found in FlashcardEngine
+[PASS] [5-Functions] func:M12.generate_from_content: generate_from_content() found in QuestionGenerator
+[PASS] [5-Functions] func:M12.generate_fill_blank: generate_fill_blank() found in QuestionGenerator
+[PASS] [5-Functions] func:M12.generate_mcq: generate_mcq() found in QuestionGenerator
+[PASS] [5-Functions] func:M12.generate_true_false: generate_true_false() found in QuestionGenerator
+[PASS] [5-Functions] func:M12.generate_distractors: generate_distractors() found in QuestionGenerator
+[PASS] [5-Functions] func:M12.extract_key_sentences: extract_key_sentences() found in QuestionGenerator
+[PASS] [5-Functions] func:M13.generate_from_book: generate_from_book() found in AIQuestionGenerator
+[PASS] [5-Functions] func:M13.generate_from_content: generate_from_content() found in AIQuestionGenerator
+[PASS] [5-Functions] func:M13.generate_from_highlights: generate_from_highlights() found in AIQuestionGenerator
+[PASS] [5-Functions] func:M13.generate_explanations: generate_explanations() found in AIQuestionGenerator
+[PASS] [5-Functions] func:M13.generate_study_notes: generate_study_notes() found in AIQuestionGenerator
+[PASS] [5-Functions] func:M13.build_prompt: build_prompt() found in AIQuestionGenerator
+[PASS] [5-Functions] func:M13.parse_ai_response: parse_ai_response() found in AIQuestionGenerator
+[PASS] [5-Functions] func:M13.connect_provider: connect_provider() found in AIQuestionGenerator
+[PASS] [5-Functions] func:M13.get_available_models: get_available_models() found in AIQuestionGenerator
+[PASS] [5-Functions] func:M14.summarize_subtopic: summarize_subtopic() found in Summarizer
+[PASS] [5-Functions] func:M14.summarize_text: summarize_text() found in Summarizer
+[PASS] [5-Functions] func:M14.extract_key_points: extract_key_points() found in Summarizer
+[PASS] [5-Functions] func:M15.get_weak_areas: get_weak_areas() found (module-level)
+[PASS] [5-Functions] func:M15.get_knowledge_heatmap: get_knowledge_heatmap() found (module-level)
+[PASS] [5-Functions] func:M15.calibrate_difficulties: calibrate_difficulties() found (module-level)
+[PASS] [5-Functions] func:M15.analyze_mistake_patterns: analyze_mistake_patterns() found (module-level)
+[PASS] [5-Functions] func:M15.predict_difficulty: predict_difficulty() found (module-level)
+[PASS] [5-Functions] func:M15.get_confidence_analysis: get_confidence_analysis() found (module-level)
+[PASS] [5-Functions] func:M15.get_adaptive_next_difficulty: get_adaptive_next_difficulty() found (module-level)
+[PASS] [5-Functions] func:M16.search: search() found (module-level)
+[PASS] [5-Functions] func:M16.find_similar_content: find_similar_content() found (module-level)
+[PASS] [5-Functions] func:M16.build_tfidf_index: build_tfidf_index() found (module-level)
+[PASS] [5-Functions] func:M17.extract_concepts: extract_concepts() found (module-level)
+[PASS] [5-Functions] func:M17.extract_from_text: extract_from_text() found (module-level)
+[PASS] [5-Functions] func:M17.auto_tag_headings: auto_tag_headings() found (module-level)
+[PASS] [5-Functions] func:M18.generate_daily_plan: generate_daily_plan() found (module-level)
+[PASS] [5-Functions] func:M18.get_forgetting_alerts: get_forgetting_alerts() found (module-level)
+[PASS] [5-Functions] func:M18.get_review_schedule: get_review_schedule() found (module-level)
+[PASS] [5-Functions] func:M18.get_learning_velocity: get_learning_velocity() found (module-level)
+[PASS] [5-Functions] func:M18.estimate_completion: estimate_completion() found (module-level)
+[PASS] [5-Functions] func:M18.get_reading_time_estimate: get_reading_time_estimate() found (module-level)
+[PASS] [5-Functions] func:M19.find_cross_references: find_cross_references() found in CrossReferenceEngine
+[PASS] [5-Functions] func:M19.get_related_subtopics: get_related_subtopics() found in CrossReferenceEngine
+[PASS] [5-Functions] func:M19.detect_prerequisites: detect_prerequisites() found in CrossReferenceEngine
+[PASS] [5-Functions] func:M19.get_prerequisite_chain: get_prerequisite_chain() found in CrossReferenceEngine
+[PASS] [5-Functions] func:M19.find_multi_book_references: find_multi_book_references() found in CrossReferenceEngine
+[PASS] [5-Functions] func:M20.connect: connect() found in DBManager
+[PASS] [5-Functions] func:M20.disconnect: disconnect() found in DBManager
+[PASS] [5-Functions] func:M20.execute: execute() found in DBManager
+[PASS] [5-Functions] func:M20.execute_many: execute_many() found in DBManager
+[PASS] [5-Functions] func:M20.fetch_one: fetch_one() found in DBManager
+[PASS] [5-Functions] func:M20.fetch_all: fetch_all() found in DBManager
+[PASS] [5-Functions] func:M20.begin_transaction: begin_transaction() found in DBManager
+[PASS] [5-Functions] func:M20.commit: commit() found in DBManager
+[PASS] [5-Functions] func:M20.rollback: rollback() found in DBManager
+[PASS] [5-Functions] func:M20.get_connection: get_connection() found in DBManager
+[PASS] [5-Functions] func:M20.table_exists: table_exists() found in DBManager
+[PASS] [5-Functions] func:M21.create_all_tables: create_all_tables() found (module-level)
+[PASS] [5-Functions] func:M21.verify_schema: verify_schema() found (module-level)
+[PASS] [5-Functions] func:M21.insert_default_data: insert_default_data() found (module-level)
+[PASS] [5-Functions] func:M21.get_table_ddl: get_table_ddl() found (module-level)
+[PASS] [5-Functions] func:M22.create_backup: create_backup() found (module-level)
+[PASS] [5-Functions] func:M22.restore_backup: restore_backup() found (module-level)
+[PASS] [5-Functions] func:M22.list_backups: list_backups() found (module-level)
+[PASS] [5-Functions] func:M22.auto_backup_check: auto_backup_check() found (module-level)
+[PASS] [5-Functions] func:M22.cleanup_old_backups: cleanup_old_backups() found (module-level)
+[PASS] [5-Functions] func:M23.navigate_to: navigate_to() found in StudyForgeApp
+[PASS] [5-Functions] func:M23.setup_navigation: setup_navigation() found in StudyForgeApp
+[PASS] [5-Functions] func:M23.show_notification: show_notification() found in StudyForgeApp
+[PASS] [5-Functions] func:M23.run: run() found in StudyForgeApp
+[PASS] [5-Functions] func:M23.on_close: on_close() found in StudyForgeApp
+[PASS] [5-Functions] func:M27.init_cli: init_cli() found (module-level)
+[PASS] [5-Functions] func:M27.run_cli: run_cli() found (module-level)
+[PASS] [5-Functions] func:M27.run_interactive: run_interactive() found (module-level)
+[PASS] [5-Functions] func:M27.run_first_run_wizard: run_first_run_wizard() found (module-level)
+[PASS] [5-Functions] func:M28.load_theme: load_theme() found in ThemeManager
+[PASS] [5-Functions] func:M28.toggle_theme: toggle_theme() found in ThemeManager
+[PASS] [5-Functions] func:M28.get_color: get_color() found in ThemeManager
+[PASS] [5-Functions] func:M28.apply_to_widget: apply_to_widget() found in ThemeManager
+[PASS] [5-Functions] func:M28.apply_to_all: apply_to_all() found in ThemeManager
+[PASS] [5-Functions] func:M28.get_theme_dict: get_theme_dict() found in ThemeManager
+[PASS] [5-Functions] func:M29.run_full_diagnostic: run_full_diagnostic() found in Diagnostics
+[PASS] [5-Functions] func:M29.check_tables: check_tables() found in Diagnostics
+[PASS] [5-Functions] func:M29.check_columns: check_columns() found in Diagnostics
+[PASS] [5-Functions] func:M29.check_settings: check_settings() found in Diagnostics
+[PASS] [5-Functions] func:M29.check_dependencies: check_dependencies() found in Diagnostics
+[PASS] [5-Functions] func:M29.check_file_system: check_file_system() found in Diagnostics
+[PASS] [5-Functions] func:M29.check_data_integrity: check_data_integrity() found in Diagnostics
+[PASS] [5-Functions] func:M29.check_ai_connection: check_ai_connection() found in Diagnostics
+[PASS] [5-Functions] func:M30.run_debug_suite: run_debug_suite() found in Debugger
+[PASS] [5-Functions] func:M30.simulate_import: simulate_import() found in Debugger
+[PASS] [5-Functions] func:M30.simulate_exam: simulate_exam() found in Debugger
+[PASS] [5-Functions] func:M30.simulate_practice: simulate_practice() found in Debugger
+[PASS] [5-Functions] func:M30.validate_all_functions: validate_all_functions() found in Debugger
+[PASS] [5-Functions] func:M30.health_check: health_check() found in Debugger
+[PASS] [5-Functions] func:M31.full_reset: full_reset() found (module-level)
+[PASS] [5-Functions] func:M31.reset_data_only: reset_data_only() found (module-level)
+[PASS] [5-Functions] func:M31.reset_settings_only: reset_settings_only() found (module-level)
+[PASS] [5-Functions] func:M32.log: log() found in AppLogger
+[PASS] [5-Functions] func:M32.debug: debug() found in AppLogger
+[PASS] [5-Functions] func:M32.info: info() found in AppLogger
+[PASS] [5-Functions] func:M32.warning: warning() found in AppLogger
+[PASS] [5-Functions] func:M32.error: error() found in AppLogger
+[PASS] [5-Functions] func:M32.critical: critical() found in AppLogger
+[PASS] [5-Functions] func:M32.get_logs: get_logs() found in AppLogger
+[PASS] [5-Functions] func:M32.clear_logs: clear_logs() found in AppLogger
+[PASS] [5-Functions] func:M33.prefetch: prefetch() found in QuestionCache
+[PASS] [5-Functions] func:M33.get_next: get_next() found in QuestionCache
+[PASS] [5-Functions] func:M33.get_by_index: get_by_index() found in QuestionCache
+[PASS] [5-Functions] func:M33.swap_difficulty: swap_difficulty() found in QuestionCache
+[PASS] [5-Functions] func:M33.invalidate: invalidate() found in QuestionCache
+[PASS] [5-Functions] func:M33.invalidate_all: invalidate_all() found in QuestionCache
+[PASS] [5-Functions] func:M33.is_valid: is_valid() found in QuestionCache
+[PASS] [5-Functions] func:SUMMARY: Functions: 203/203 found
+[PASS] [6-ModuleNames] modname:M02: MODULE_NAME = 'settings_manager'
+[PASS] [6-ModuleNames] modname:M03: MODULE_NAME = 'constants'
+[PASS] [6-ModuleNames] modname:M04: MODULE_NAME = 'import_engine'
+[PASS] [6-ModuleNames] modname:M05: MODULE_NAME = 'knowledge_manager'
+[PASS] [6-ModuleNames] modname:M06: MODULE_NAME = 'question_manager'
+[PASS] [6-ModuleNames] modname:M07: MODULE_NAME = 'exam_engine'
+[PASS] [6-ModuleNames] modname:M08: MODULE_NAME = 'practice_engine'
+[PASS] [6-ModuleNames] modname:M09: MODULE_NAME = 'learning_engine'
+[PASS] [6-ModuleNames] modname:M10: MODULE_NAME = 'book_reader_engine'
+[PASS] [6-ModuleNames] modname:M11: MODULE_NAME = 'flashcard_engine'
+[PASS] [6-ModuleNames] modname:M12: MODULE_NAME = 'question_generator'
+[PASS] [6-ModuleNames] modname:M13: MODULE_NAME = 'ai_question_generator'
+[PASS] [6-ModuleNames] modname:M14: MODULE_NAME = 'summarizer'
+[PASS] [6-ModuleNames] modname:M15: MODULE_NAME = 'analyzer'
+[PASS] [6-ModuleNames] modname:M16: MODULE_NAME = 'search_engine'
+[PASS] [6-ModuleNames] modname:M17: MODULE_NAME = 'concept_extractor'
+[PASS] [6-ModuleNames] modname:M18: MODULE_NAME = 'study_planner'
+[PASS] [6-ModuleNames] modname:M19: MODULE_NAME = 'cross_reference_engine'
+[PASS] [6-ModuleNames] modname:M20: MODULE_NAME = 'db_manager'
+[PASS] [6-ModuleNames] modname:M21: MODULE_NAME = 'schema'
+[PASS] [6-ModuleNames] modname:M22: MODULE_NAME = 'backup_manager'
+[PASS] [6-ModuleNames] modname:M23: MODULE_NAME = 'gui_app'
+[PASS] [6-ModuleNames] modname:M27: MODULE_NAME = 'cli_app'
+[PASS] [6-ModuleNames] modname:M28: MODULE_NAME = 'theme_manager'
+[PASS] [6-ModuleNames] modname:M29: MODULE_NAME = 'diagnostics'
+[PASS] [6-ModuleNames] modname:M30: MODULE_NAME = 'debugger'
+[PASS] [6-ModuleNames] modname:M31: MODULE_NAME = 'reset'
+[PASS] [6-ModuleNames] modname:M32: MODULE_NAME = 'logger'
+[PASS] [6-ModuleNames] modname:M33: MODULE_NAME = 'question_cache'
+[PASS] [7-Constants] const:TABLE_NAMES: TABLE_NAMES (dict, 18 items)
+[PASS] [7-Constants] const:DEFAULT_SETTINGS: DEFAULT_SETTINGS (dict, 50 items)
+[PASS] [7-Constants] const:QUESTION_TYPES: QUESTION_TYPES (list, 5 items)
+[PASS] [7-Constants] const:DIFFICULTY_LEVELS: DIFFICULTY_LEVELS (list, 3 items)
+[PASS] [7-Constants] const:SESSION_MODES: SESSION_MODES (list, 2 items)
+[PASS] [7-Constants] const:IMPORT_STATUS: IMPORT_STATUS (list, 5 items)
+[PASS] [7-Constants] const:LOG_LEVELS: LOG_LEVELS (list, 5 items)
+[PASS] [7-Constants] const:LEITNER_INTERVALS: LEITNER_INTERVALS (dict, 5 items)
+[PASS] [7-Constants] const:ANNOTATION_TYPES: ANNOTATION_TYPES (list, 3 items)
+[PASS] [7-Constants] const:SOURCE_TYPES: SOURCE_TYPES (list, 4 items)
+[PASS] [7-Constants] const:CONTENT_TYPES: CONTENT_TYPES (list, 5 items)
+[PASS] [7-Constants] const:SUPPORTED_FORMATS: SUPPORTED_FORMATS (list, 7 items)
+[PASS] [7-Constants] const:MAX_CONTENT_BLOCK_SIZE: MAX_CONTENT_BLOCK_SIZE = 10000
+[PASS] [7-Constants] const:MAX_RETRIES: MAX_RETRIES = 3
+[PASS] [7-Constants] const:RETRY_BACKOFF: RETRY_BACKOFF (list, 3 items)
+[PASS] [7-Constants] const:FUZZY_MATCH_THRESHOLD: FUZZY_MATCH_THRESHOLD = 85
+[PASS] [7-Constants] const:SIMILARITY_THRESHOLD: SIMILARITY_THRESHOLD = 0.7
+[PASS] [7-Constants] const:CROSS_REF_THRESHOLD: CROSS_REF_THRESHOLD = 0.5
+[PASS] [7-Constants] const:READING_WPM: READING_WPM = 200
+[PASS] [7-Constants] const:settings_count: DEFAULT_SETTINGS has 50 keys (≥45)
+[PASS] [7-Constants] const:leitner: LEITNER_INTERVALS has boxes 1-5
+[PASS] [8-Database] db:file: Database exists (126,976 bytes, 0.12 MB)
+[PASS] [8-Database] db:connect: SQLite connection OK
+[PASS] [8-Database] db:integrity: PRAGMA integrity_check: OK
+[PASS] [8-Database] db:journal: Journal mode: wal
+[PASS] [9-Schema] table:settings: Table 'settings' exists
+[PASS] [9-Schema] cols:settings: All 6 columns verified
+[PASS] [9-Schema] table:topics: Table 'topics' exists
+[PASS] [9-Schema] cols:topics: All 7 columns verified
+[PASS] [9-Schema] table:subtopics: Table 'subtopics' exists
+[PASS] [9-Schema] cols:subtopics: All 8 columns verified
+[PASS] [9-Schema] table:content_blocks: Table 'content_blocks' exists
+[PASS] [9-Schema] cols:content_blocks: All 13 columns verified
+[PASS] [9-Schema] table:questions: Table 'questions' exists
+[PASS] [9-Schema] cols:questions: All 22 columns verified
+[PASS] [9-Schema] table:library_books: Table 'library_books' exists
+[PASS] [9-Schema] cols:library_books: All 14 columns verified
+[PASS] [9-Schema] table:book_annotations: Table 'book_annotations' exists
+[PASS] [9-Schema] cols:book_annotations: All 9 columns verified
+[PASS] [9-Schema] table:import_history: Table 'import_history' exists
+[PASS] [9-Schema] cols:import_history: All 15 columns verified
+[PASS] [9-Schema] table:exam_sessions: Table 'exam_sessions' exists
+[PASS] [9-Schema] cols:exam_sessions: All 17 columns verified
+[PASS] [9-Schema] table:exam_answers: Table 'exam_answers' exists
+[PASS] [9-Schema] cols:exam_answers: All 8 columns verified
+[PASS] [9-Schema] table:flashcard_sessions: Table 'flashcard_sessions' exists
+[PASS] [9-Schema] cols:flashcard_sessions: All 9 columns verified
+[PASS] [9-Schema] table:learning_progress: Table 'learning_progress' exists
+[PASS] [9-Schema] cols:learning_progress: All 7 columns verified
+[PASS] [9-Schema] table:study_streaks: Table 'study_streaks' exists
+[PASS] [9-Schema] cols:study_streaks: All 6 columns verified
+[PASS] [9-Schema] table:concepts: Table 'concepts' exists
+[PASS] [9-Schema] cols:concepts: All 10 columns verified
+[PASS] [9-Schema] table:cross_references: Table 'cross_references' exists
+[PASS] [9-Schema] cols:cross_references: All 6 columns verified
+[PASS] [9-Schema] table:app_log: Table 'app_log' exists
+[PASS] [9-Schema] cols:app_log: All 7 columns verified
+[PASS] [9-Schema] table:diagnostics_results: Table 'diagnostics_results' exists
+[PASS] [9-Schema] cols:diagnostics_results: All 6 columns verified
+[PASS] [9-Schema] table:change_log: Table 'change_log' exists
+[PASS] [9-Schema] cols:change_log: All 7 columns verified
+[PASS] [10-Settings] settings:count: 50 settings in database
+[PASS] [10-Settings] settings:keys: All 50 expected keys present
+[PASS] [10-Settings] settings:types: All values match declared types
+[PASS] [11-DefaultData] defaults:general_topic: Default topic 'General' (ID=1) exists
+[PASS] [11-DefaultData] defaults:uncategorized: Default subtopic 'Uncategorized' (ID=1) exists
+[PASS] [12-DataIntegrity] fk:subtopics.topic_id: Subtopics referencing non-existent topics: 0 orphans
+[PASS] [12-DataIntegrity] fk:content_blocks.subtopic_id: Content blocks referencing non-existent subtopics: 0 orphans
+[PASS] [12-DataIntegrity] fk:questions.subtopic_id: Questions referencing non-existent subtopics: 0 orphans
+[PASS] [12-DataIntegrity] fk:exam_answers.session_id: Exam answers referencing non-existent sessions: 0 orphans
+[PASS] [12-DataIntegrity] fk:exam_answers.question_id: Exam answers referencing non-existent questions: 0 orphans
+[PASS] [12-DataIntegrity] fk:book_annotations.book_id: Annotations referencing non-existent books: 0 orphans
+[PASS] [12-DataIntegrity] fk:learning_progress.subtopic_id: Learning progress referencing non-existent subtopics: 0 orphans
+[PASS] [12-DataIntegrity] fk:concepts.subtopic_id: Concepts referencing non-existent subtopics: 0 orphans
+[PASS] [12-DataIntegrity] fk:cross_references.source_subtopic_id: Cross-refs with non-existent source subtopic: 0 orphans
+[PASS] [12-DataIntegrity] fk:cross_references.target_subtopic_id: Cross-refs with non-existent target subtopic: 0 orphans
+[PASS] [12-DataIntegrity] rows:settings: settings: 50 rows
+[PASS] [12-DataIntegrity] rows:topics: topics: 1 rows
+[PASS] [12-DataIntegrity] rows:subtopics: subtopics: 1 rows
+[PASS] [12-DataIntegrity] rows:content_blocks: content_blocks: 0 rows
+[PASS] [12-DataIntegrity] rows:questions: questions: 0 rows
+[PASS] [12-DataIntegrity] rows:library_books: library_books: 0 rows
+[PASS] [12-DataIntegrity] rows:book_annotations: book_annotations: 0 rows
+[PASS] [12-DataIntegrity] rows:import_history: import_history: 0 rows
+[PASS] [12-DataIntegrity] rows:exam_sessions: exam_sessions: 0 rows
+[PASS] [12-DataIntegrity] rows:exam_answers: exam_answers: 0 rows
+[PASS] [12-DataIntegrity] rows:flashcard_sessions: flashcard_sessions: 0 rows
+[PASS] [12-DataIntegrity] rows:learning_progress: learning_progress: 0 rows
+[PASS] [12-DataIntegrity] rows:study_streaks: study_streaks: 1 rows
+[PASS] [12-DataIntegrity] rows:concepts: concepts: 0 rows
+[PASS] [12-DataIntegrity] rows:cross_references: cross_references: 0 rows
+[PASS] [12-DataIntegrity] rows:app_log: app_log: 0 rows
+[PASS] [12-DataIntegrity] rows:diagnostics_results: diagnostics_results: 0 rows
+[PASS] [12-DataIntegrity] rows:change_log: change_log: 0 rows
+[WARN] [13-Theme] theme:LIGHT_THEME: LIGHT_THEME dict not found at module or class level
+[WARN] [13-Theme] theme:DARK_THEME: DARK_THEME dict not found at module or class level
+[PASS] [14-FileSystem] perm:read:data_store: data_store readable
+[PASS] [14-FileSystem] perm:write:data_store: data_store writable
+[PASS] [14-FileSystem] perm:read:data_store/backups: data_store/backups readable
+[PASS] [14-FileSystem] perm:write:data_store/backups: data_store/backups writable
+[PASS] [14-FileSystem] perm:read:data_store/imports: data_store/imports readable
+[PASS] [14-FileSystem] perm:write:data_store/imports: data_store/imports writable
+[PASS] [14-FileSystem] backups:count: 1 backup file(s) found
+[PASS] [15-DepHierarchy] levels:defined: 33 modules across 10 levels
+[PASS] [15-DepHierarchy] hierarchy:clean: No upward dependency violations detected
+[WARN] [16-LineCounts] lines:M01: main.py: 1383 lines (consider splitting)
+[PASS] [16-LineCounts] lines:M02: config/settings_manager.py: 1165 lines
+[WARN] [16-LineCounts] lines:M03: config/constants.py: 1270 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M04: core/import_engine.py: 1802 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M05: core/knowledge_manager.py: 1951 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M06: core/question_manager.py: 1359 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M07: core/exam_engine.py: 1839 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M08: core/practice_engine.py: 1697 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M09: core/learning_engine.py: 1525 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M10: core/book_reader_engine.py: 1480 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M11: core/flashcard_engine.py: 1368 lines (consider splitting)
+[PASS] [16-LineCounts] lines:M12: intelligence/question_generator.py: 1195 lines
+[WARN] [16-LineCounts] lines:M13: intelligence/ai_question_generator.py: 1586 lines (consider splitting)
+[PASS] [16-LineCounts] lines:M14: intelligence/summarizer.py: 916 lines
+[WARN] [16-LineCounts] lines:M15: intelligence/analyzer.py: 1914 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M16: intelligence/search_engine.py: 1781 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M17: intelligence/concept_extractor.py: 1638 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M18: intelligence/study_planner.py: 1486 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M19: intelligence/cross_reference_engine.py: 1729 lines (consider splitting)
+[PASS] [16-LineCounts] lines:M20: data/db_manager.py: 1048 lines
+[PASS] [16-LineCounts] lines:M21: data/schema.py: 1085 lines
+[WARN] [16-LineCounts] lines:M22: data/backup_manager.py: 1212 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M23: ui/gui_app.py: 1276 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M24: ui/gui_pages.py: 2665 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M25: ui/gui_components.py: 1930 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M26: ui/gui_dialogs.py: 1679 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M27: ui/cli_app.py: 1843 lines (consider splitting)
+[PASS] [16-LineCounts] lines:M28: ui/theme_manager.py: 916 lines
+[WARN] [16-LineCounts] lines:M29: tools/diagnostics.py: 1518 lines (consider splitting)
+[WARN] [16-LineCounts] lines:M30: tools/debugger.py: 2031 lines (consider splitting)
+[PASS] [16-LineCounts] lines:M31: tools/reset.py: 1169 lines
+[PASS] [16-LineCounts] lines:M32: tools/logger.py: 1005 lines
+[PASS] [16-LineCounts] lines:M33: cache/question_cache.py: 1134 lines
+[PASS] [17-GUIClasses] page:DashboardPage: DashboardPage found in gui_pages
+[PASS] [17-GUIClasses] page:ImportPage: ImportPage found in gui_pages
+[PASS] [17-GUIClasses] page:KnowledgePage: KnowledgePage found in gui_pages
+[PASS] [17-GUIClasses] page:QuestionBankPage: QuestionBankPage found in gui_pages
+[PASS] [17-GUIClasses] page:LearningModePage: LearningModePage found in gui_pages
+[PASS] [17-GUIClasses] page:BookReaderPage: BookReaderPage found in gui_pages
+[PASS] [17-GUIClasses] page:FlashcardModePage: FlashcardModePage found in gui_pages
+[PASS] [17-GUIClasses] page:PracticeModePage: PracticeModePage found in gui_pages
+[PASS] [17-GUIClasses] page:ExamModePage: ExamModePage found in gui_pages
+[PASS] [17-GUIClasses] page:SettingsPage: SettingsPage found in gui_pages
+[PASS] [17-GUIClasses] page:AnalyticsPage: AnalyticsPage found in gui_pages
+[PASS] [17-GUIClasses] page:AIGeneratorPage: AIGeneratorPage found in gui_pages
+[PASS] [17-GUIClasses] page:DiagnosticsPage: DiagnosticsPage found in gui_pages
+[PASS] [17-GUIClasses] comp:ThemedButton: ThemedButton found in gui_components
+[PASS] [17-GUIClasses] comp:ThemedCard: ThemedCard found in gui_components
+[PASS] [17-GUIClasses] comp:ThemedInput: ThemedInput found in gui_components
+[PASS] [17-GUIClasses] comp:ThemedDropdown: ThemedDropdown found in gui_components
+[PASS] [17-GUIClasses] comp:ThemedTable: ThemedTable found in gui_components
+[PASS] [17-GUIClasses] comp:ProgressBar: ProgressBar found in gui_components
+[PASS] [17-GUIClasses] comp:TimerDisplay: TimerDisplay found in gui_components
+[PASS] [17-GUIClasses] comp:QuestionWidget: QuestionWidget found in gui_components
+[PASS] [17-GUIClasses] comp:FlashcardWidget: FlashcardWidget found in gui_components
+[PASS] [17-GUIClasses] comp:HeatmapWidget: HeatmapWidget found in gui_components
+[PASS] [17-GUIClasses] comp:ChartWidget: ChartWidget found in gui_components
+[PASS] [17-GUIClasses] comp:NotificationToast: NotificationToast found in gui_components
+[PASS] [17-GUIClasses] comp:ConfirmDialog: ConfirmDialog found in gui_components
+[PASS] [17-GUIClasses] comp:FilePickerButton: FilePickerButton found in gui_components
+[PASS] [17-GUIClasses] comp:SearchBar: SearchBar found in gui_components
+[PASS] [17-GUIClasses] dialog:StartupWizardDialog: StartupWizardDialog found in gui_dialogs
+[PASS] [17-GUIClasses] dialog:ImportPreviewDialog: ImportPreviewDialog found in gui_dialogs
+[PASS] [17-GUIClasses] dialog:QuestionPreviewDialog: QuestionPreviewDialog found in gui_dialogs
+[PASS] [17-GUIClasses] dialog:ExamConfigDialog: ExamConfigDialog found in gui_dialogs
+[PASS] [17-GUIClasses] dialog:FlashcardConfigDialog: FlashcardConfigDialog found in gui_dialogs
+[PASS] [17-GUIClasses] dialog:ResetConfirmDialog: ResetConfirmDialog found in gui_dialogs
+[PASS] [17-GUIClasses] dialog:BookMetadataDialog: BookMetadataDialog found in gui_dialogs
+[PASS] [17-GUIClasses] dialog:ExportDialog: ExportDialog found in gui_dialogs
+[PASS] [18-ResultObject] Result:class: Result class found in M20
+[PASS] [18-ResultObject] Result:success: Result.success field exists
+[PASS] [18-ResultObject] Result:data: Result.data field exists
+[PASS] [18-ResultObject] Result:error: Result.error field exists

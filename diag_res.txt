@@ -1,0 +1,2 @@
+﻿[2026-03-08T14:38:00] [CRITICAL] [main.startup_sequence] Unexpected startup error: 'charmap' codec can't encode character '\u2139' in position 3: character maps to <undefined>
+Startup failed: Unexpected startup error: 'charmap' codec can't encode character '\u2139' in position 3: character maps to <undefined>
