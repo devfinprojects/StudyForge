@@ -32,9 +32,11 @@ try:
     from rich.layout import Layout
     from rich.markdown import Markdown
     from rich import box
-except ImportError:
-    typer = None
-    Console = None
+except ImportError as exc:
+    # Minimal CLI safety: print a friendly error and exit if dependencies missing
+    print("\n  [ERROR] CLI dependencies missing: " + str(exc))
+    print("          Please run: pip install -r requirements.txt\n")
+    sys.exit(1)
 
 # Module identification
 MODULE_NAME = "cli_app"

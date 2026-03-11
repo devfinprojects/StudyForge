@@ -51,9 +51,8 @@ except ImportError:
 
 from config.constants import (
     READING_WPM,
-    Result,
-)
-from tools.logger import AppLogger
+    )
+from tools.logger import Result, AppLogger
 
 # ---------------------------------------------------------------------------
 # Module-level constants

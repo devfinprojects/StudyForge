@@ -17,17 +17,9 @@ from dataclasses import dataclass, field
 from typing import Any, List, Dict, Optional, Tuple
 from pathlib import Path
 
+from tools.logger import Result
+
 MODULE_NAME = "diagnostics"
-
-
-@dataclass
-class Result:
-    """Standardized return object for all operations."""
-    success: bool
-    data: Any = None
-    error: str = ""
-    error_code: str = ""
-    warnings: List[str] = field(default_factory=list)
 
 
 @dataclass

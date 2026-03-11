@@ -29,6 +29,7 @@ import json
 import math
 import traceback
 from collections import defaultdict
+from tools.logger import Result
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, date
 from typing import Any, Dict, List, Optional, Tuple
@@ -48,14 +49,7 @@ MODULE_NAME = "study_planner"
 # Result dataclass (standardized return)
 # ---------------------------------------------------------------------------
 
-@dataclass
-class Result:
-    """Standardized return object for all operations."""
-    success: bool
-    data: Any = None
-    error: str = ""
-    error_code: str = ""
-    warnings: List[str] = field(default_factory=list)
+
 
 
 # ---------------------------------------------------------------------------

@@ -25,9 +25,8 @@ from typing import List, Dict, Optional, Any, Tuple
 from config.constants import (
     ANNOTATION_TYPES,
     SUPPORTED_FORMATS,
-    Result,
-)
-from tools.logger import AppLogger
+    )
+from tools.logger import Result, AppLogger
 from data.db_manager import DBManager
 
 

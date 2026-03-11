@@ -22,6 +22,7 @@ import random
 import threading
 import traceback
 from dataclasses import dataclass, field
+from tools.logger import Result
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -60,14 +61,7 @@ class FlashcardResult:
     missed_card_ids: List[int] = field(default_factory=list)
 
 
-@dataclass
-class Result:
-    """Standardized return object used by all operation functions."""
-    success: bool
-    data: Any = None
-    error: str = ""
-    error_code: str = ""
-    warnings: List[str] = field(default_factory=list)
+
 
 
 # ---------------------------------------------------------------------------

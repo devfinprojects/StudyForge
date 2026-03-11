@@ -24,6 +24,7 @@ import json
 import re
 import traceback
 from dataclasses import dataclass, field
+from tools.logger import Result
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -40,14 +41,7 @@ MODULE_NAME = "concept_extractor"
 # Result dataclass (standardized return)
 # ---------------------------------------------------------------------------
 
-@dataclass
-class Result:
-    """Standardized return object for all operations."""
-    success: bool
-    data: Any = None
-    error: str = ""
-    error_code: str = ""
-    warnings: List[str] = field(default_factory=list)
+
 
 
 # ---------------------------------------------------------------------------

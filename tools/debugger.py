@@ -14,6 +14,7 @@ import hashlib
 import traceback
 import platform
 from datetime import datetime
+from tools.logger import Result
 from dataclasses import dataclass, field
 from typing import Any, List, Dict, Optional
 from pathlib import Path
@@ -24,14 +25,7 @@ MODULE_NAME = "debugger"
 DEBUG_PREFIX = "__debug_test_"
 
 
-@dataclass
-class Result:
-    """Standardized return object for all operations."""
-    success: bool
-    data: Any = None
-    error: str = ""
-    error_code: str = ""
-    warnings: List[str] = field(default_factory=list)
+
 
 
 @dataclass

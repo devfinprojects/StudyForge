@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+*.db
+*.db-journal
+data_store/
+backups/
+*.log
+.vscode/
+.idea/
+*.swp
+*.bak
+EOF

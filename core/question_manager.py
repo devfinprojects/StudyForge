@@ -28,10 +28,9 @@ from config.constants import (
     SOURCE_TYPES,
     LEITNER_INTERVALS,
     FUZZY_MATCH_THRESHOLD,
-    Result,
-)
+    )
 from data.db_manager import DBManager
-from tools.logger import AppLogger
+from tools.logger import Result, AppLogger
 
 # ──────────────────────────────────────────────────────
 # Optional dependency imports with graceful fallbacks

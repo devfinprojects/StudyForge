@@ -1,5 +1,5 @@
 """
-StudyPilot Theme Manager Module (M28)
+StudyForge Theme Manager Module (M28)
 =======================================
 Light/dark theme engine for the GUI. Manages color tokens,
 theme toggling, and recursive widget styling.
@@ -16,7 +16,7 @@ Features:
 - Loads theme from settings on startup
 - Works without settings manager (defaults to dark)
 
-Author: StudyPilot Team
+Author: StudyForge Team
 Version: 1.3.0
 """
 
@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 
 # ============================================================
-# STUDYPILOT IMPORTS (Level 0-1)
+# STUDYFORGE IMPORTS (Level 0-1)
 # ============================================================
 from config.constants import (
     MODULE_NAMES,
@@ -85,7 +85,7 @@ THEME_ICONS = {
 
 class ThemeManager:
     """
-    Manages the visual theme (light/dark) for the StudyPilot GUI.
+    Manages the visual theme (light/dark) for the StudyForge GUI.
 
     Provides color tokens that all UI components read from instead
     of hardcoding colors. Supports toggling between light and dark

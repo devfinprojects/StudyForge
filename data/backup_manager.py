@@ -1,5 +1,5 @@
 """
-StudyPilot Backup Manager Module (M22)
+StudyForge Backup Manager Module (M22)
 =======================================
 Database backup creation, restoration, listing, auto-backup scheduling,
 and cleanup of old backup files.
@@ -15,10 +15,10 @@ Features:
 - Safety backup before destructive operations (restore, reset)
 - File integrity check via PRAGMA integrity_check
 
-Backup Format: studypilot_backup_{YYYYMMDD_HHMMSS}_{label}.db
+Backup Format: studyforge_backup_{YYYYMMDD_HHMMSS}_{label}.db
 Location: data_store/backups/
 
-Author: StudyPilot Team
+Author: StudyForge Team
 Version: 1.3.0
 """
 
@@ -35,7 +35,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 
 # ============================================================
-# STUDYPILOT IMPORTS (Level 0-1)
+# STUDYFORGE IMPORTS (Level 0-1)
 # ============================================================
 from config.constants import (
     MODULE_NAMES,
@@ -59,7 +59,7 @@ MODULE_ID = "M22"
 # ============================================================
 # BACKUP FILE NAMING
 # ============================================================
-BACKUP_PREFIX = "studypilot_backup_"
+BACKUP_PREFIX = "studyforge_backup_"
 BACKUP_EXTENSION = ".db"
 BACKUP_TIMESTAMP_FORMAT = "%Y%m%d_%H%M%S"
 BACKUP_FILENAME_PATTERN = f"{BACKUP_PREFIX}*{BACKUP_EXTENSION}"
@@ -98,7 +98,7 @@ def _generate_backup_filename(label: str) -> str:
         label: Descriptive label for the backup (e.g., "manual", "auto", "pre-reset").
 
     Returns:
-        Filename string like: studypilot_backup_20250307_143022_manual.db
+        Filename string like: studyforge_backup_20250307_143022_manual.db
     """
     timestamp = datetime.now().strftime(BACKUP_TIMESTAMP_FORMAT)
     # Sanitize label: only alphanumeric, hyphens, underscores

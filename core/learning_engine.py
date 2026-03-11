@@ -23,9 +23,8 @@ from config.constants import (
     READING_WPM,
     CONTENT_TYPES,
     DEFAULT_SETTINGS,
-    Result,
-)
-from tools.logger import AppLogger
+    )
+from tools.logger import Result, AppLogger
 from data.db_manager import DBManager
 from core.knowledge_manager import KnowledgeManager
 
