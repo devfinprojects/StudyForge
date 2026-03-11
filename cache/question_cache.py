@@ -36,10 +36,9 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from config.constants import (
     DIFFICULTY_LEVELS,
     QUESTION_TYPES,
-    Result,
-)
+    )
 from data.db_manager import DBManager
-from tools.logger import AppLogger
+from tools.logger import Result, AppLogger
 
 # Module identity
 MODULE_NAME = "question_cache"

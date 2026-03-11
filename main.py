@@ -55,16 +55,9 @@ _MIN_PYTHON = (3, 11)
 
 
 # ─────────────────────────────────────────────────────────────────────
-# Standardised Result dataclass (PRD §21.3)
+# StudyForge imports (Level 1)
 # ─────────────────────────────────────────────────────────────────────
-@dataclass
-class Result:
-    """Standardised return object for all operations."""
-    success: bool
-    data: Any = None
-    error: str = ""
-    error_code: str = ""
-    warnings: List[str] = field(default_factory=list)
+from tools.logger import Result
 
 
 # ─────────────────────────────────────────────────────────────────────
@@ -411,7 +404,7 @@ def _recover_interrupted_sessions() -> List[dict]:
 
 def _get_system_info() -> Dict[str, str]:
     """Collect basic system info for diagnostics/logging."""
-    db_path = PROJECT_ROOT / "data_store" / "studypilot.db"
+    db_path = PROJECT_ROOT / "data_store" / "studyforge.db"
     db_size = round(db_path.stat().st_size / (1024 * 1024), 2) if db_path.exists() else 0.0
     return {
         "python_version": f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",
@@ -498,7 +491,7 @@ def startup_sequence() -> Result:
         try:
             from data.db_manager import DBManager
 
-            db_path = str(PROJECT_ROOT / "data_store" / "studypilot.db")
+            db_path = str(PROJECT_ROOT / "data_store" / "studyforge.db")
             _db_manager = DBManager(db_path)
             connect_result = _db_manager.connect()
 
@@ -712,7 +705,7 @@ def startup_sequence() -> Result:
         return Result(
             success=True,
             data={
-                "db_path": str(PROJECT_ROOT / "data_store" / "studypilot.db"),
+                "db_path": str(PROJECT_ROOT / "data_store" / "studyforge.db"),
                 "settings_count": loaded_count,
                 "theme": current_theme,
             },
@@ -966,16 +959,66 @@ def _launch_cli(is_first_run: bool) -> None:
             print("  [CRITICAL] CLI module could not be loaded")
             sys.exit(1)
 
+        # Instantiate CLIContext (M27)
+        CLICtxClass = getattr(cli_module, 'CLIContext', None)
+        if CLICtxClass is None or not isinstance(CLICtxClass, type):
+            print("  [CRITICAL] CLIContext class not found in ui.cli_app")
+            sys.exit(1)
+
+        ctx = CLICtxClass()
+        ctx.db_manager = _db_manager
+        ctx.settings_manager = _settings_manager
+        ctx.theme_manager = _theme_manager
+        ctx.logger = _logger
+
+        # Populate Engines
+        try:
+            from core.knowledge_manager import KnowledgeManager
+            ctx.knowledge_manager = KnowledgeManager(_db_manager)
+
+            from core.question_manager import QuestionManager
+            ctx.question_manager = QuestionManager(_db_manager, _logger)
+
+            from cache.question_cache import QuestionCache
+            ctx.question_cache = QuestionCache(_logger)
+
+            from core.import_engine import ImportEngine
+            ctx.import_engine = ImportEngine(_db_manager, ctx.knowledge_manager, ctx.question_manager, _settings_manager, _logger)
+
+            from core.practice_engine import PracticeEngine
+            ctx.practice_engine = PracticeEngine(ctx.question_manager, ctx.question_cache, _db_manager, _settings_manager, _logger)
+
+            from core.exam_engine import ExamEngine
+            ctx.exam_engine = ExamEngine(ctx.question_manager, ctx.question_cache, _db_manager, _settings_manager, _logger)
+
+            from core.flashcard_engine import FlashcardEngine
+            ctx.flashcard_engine = FlashcardEngine(ctx.question_manager, _db_manager, _settings_manager, _logger)
+
+            from core.learning_engine import LearningEngine
+            ctx.learning_engine = LearningEngine(_db_manager, ctx.knowledge_manager, _settings_manager, _logger)
+
+            from core.book_reader_engine import BookReaderEngine
+            ctx.book_reader_engine = BookReaderEngine(_db_manager, ctx.knowledge_manager, _settings_manager, _logger)
+
+            from intelligence.analyzer import Analyzer
+            ctx.analyzer = Analyzer(_db_manager, _logger)
+
+            from intelligence.study_planner import StudyPlanner
+            ctx.study_planner = StudyPlanner(_db_manager, _logger, ctx.analyzer)
+
+        except Exception as exc:
+            _log("WARNING", "_launch_cli", f"Failed to load some engines: {exc}")
+
         # Try init_cli first (module-level function from diagnostic)
         init_fn = getattr(cli_module, 'init_cli', None)
         if init_fn and callable(init_fn):
-            _call_safe(init_fn, _db_manager, _settings_manager, _theme_manager, _logger)
+            _call_safe(init_fn, ctx)
 
         # If first run, try run_first_run_wizard
         if is_first_run:
             wizard_fn = getattr(cli_module, 'run_first_run_wizard', None)
             if wizard_fn and callable(wizard_fn):
-                _call_safe(wizard_fn, _db_manager, _settings_manager)
+                _call_safe(wizard_fn)
 
         # Try run_interactive (module-level function from diagnostic)
         interactive_fn = getattr(cli_module, 'run_interactive', None)
@@ -983,24 +1026,13 @@ def _launch_cli(is_first_run: bool) -> None:
 
         if interactive_fn and callable(interactive_fn):
             _log("INFO", "_launch_cli", "Starting interactive CLI")
-            _call_safe(interactive_fn, _db_manager, _settings_manager)
+            _call_safe(interactive_fn)
         elif run_fn and callable(run_fn):
             _log("INFO", "_launch_cli", "Starting CLI via run_cli")
             _call_safe(run_fn)
         else:
-            # Try CLIContext class
-            CLICtxClass = getattr(cli_module, 'CLIContext', None)
-            if CLICtxClass and isinstance(CLICtxClass, type):
-                try:
-                    ctx = CLICtxClass(
-                        db_manager=_db_manager,
-                        settings_manager=_settings_manager,
-                        logger=_logger,
-                    )
-                    if hasattr(ctx, 'run'):
-                        ctx.run()
-                except TypeError:
-                    _log("ERROR", "_launch_cli", "Cannot instantiate CLIContext")
+            if hasattr(ctx, 'run'):
+                ctx.run()
 
     except ImportError as exc:
         _log("CRITICAL", "_launch_cli", f"CLI import failed: {exc}")
@@ -1209,11 +1241,16 @@ def run_diagnostics_and_exit() -> None:
 
         data_list = result.data if isinstance(result.data, list) else [result.data]
         for diag in data_list:
-            if not isinstance(diag, dict):
+            if hasattr(diag, "status"):
+                status = getattr(diag, "status", "unknown")
+                name = getattr(diag, "check_name", "unknown")
+                message = getattr(diag, "message", "")
+            elif isinstance(diag, dict):
+                status = diag.get("status", "unknown")
+                name = diag.get("check_name", "unknown")
+                message = diag.get("message", "")
+            else:
                 continue
-            status = diag.get("status", "unknown")
-            name = diag.get("check_name", "unknown")
-            message = diag.get("message", "")
 
             if status == "pass":
                 icon, pass_count = "✓", pass_count + 1
@@ -1374,7 +1411,7 @@ def main() -> None:
             print(f"\n  [ERROR] Startup failed: {startup_result.error}")
             print("\n  [ERROR] The application cannot continue.")
             print("  Try: python main.py --reset")
-            print("  Or delete data_store/studypilot.db and restart.")
+            print("  Or delete data_store/studyforge.db and restart.")
             shutdown()
             sys.exit(1)
 

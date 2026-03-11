@@ -77,9 +77,8 @@ from config.constants import (
     SOURCE_TYPES,
     MAX_RETRIES,
     RETRY_BACKOFF,
-    Result,
-)
-from tools.logger import AppLogger
+    )
+from tools.logger import Result, AppLogger
 
 # ---------------------------------------------------------------------------
 # Module-level constants

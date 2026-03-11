@@ -335,20 +335,6 @@ CONTENT_TYPES = ContentTypes.all_values()
 # Log levels (simple list)
 LOG_LEVELS = LogLevels.all_values()
 
-# ==============================================================================
-# STANDARDIZED RETURN TYPES
-# ==============================================================================
-
-@dataclass
-class Result:
-    """Standardized return object for all operations."""
-    success: bool
-    data: Any = None
-    error: str = ""
-    error_code: str = ""
-    warnings: List[str] = field(default_factory=list)
-
-
 # ============================================================
 # SUPPORTED FILE FORMATS
 # ============================================================

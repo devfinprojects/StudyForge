@@ -54,9 +54,8 @@ from config.constants import (
     SOURCE_TYPES,
     MAX_CONTENT_BLOCK_SIZE,
     FUZZY_MATCH_THRESHOLD,
-    Result,
-)
-from tools.logger import AppLogger
+    )
+from tools.logger import Result, AppLogger
 
 # ---------------------------------------------------------------------------
 # Module-level constants

@@ -1,5 +1,5 @@
 """
-StudyPilot Settings Manager Module (M02)
+StudyForge Settings Manager Module (M02)
 ==========================================
 Manages all application settings with in-memory caching,
 type conversion, validation, persistence, and wizard data collection.
@@ -18,7 +18,7 @@ Features:
 - Export/import settings as JSON for backup/transfer
 - Thread-safe via db_manager's locking
 
-Author: StudyPilot Team
+Author: StudyForge Team
 Version: 1.3.0
 """
 
@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Optional, Union
 
 
 # ============================================================
-# STUDYPILOT IMPORTS (Level 0-1)
+# STUDYFORGE IMPORTS (Level 0-1)
 # ============================================================
 from config.constants import (
     MODULE_NAMES,
@@ -58,7 +58,7 @@ MODULE_ID = "M02"
 
 class SettingsManager:
     """
-    Manages all application configuration settings.
+    Manages application-wide settings for StudyForge.
 
     Settings are stored in the SQLite 'settings' table and cached
     in memory for fast access. Every read comes from cache, every

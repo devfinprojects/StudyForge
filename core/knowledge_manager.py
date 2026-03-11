@@ -1,5 +1,5 @@
 """
-StudyPilot Knowledge Manager Module (M05)
+StudyForge Knowledge Manager Module (M05)
 ==========================================
 Manages the Topic → Subtopic → Content Block hierarchy.
 Provides full CRUD operations for organizing study materials.
@@ -27,7 +27,7 @@ Features:
 - Learning progress updates per subtopic
 - Cascade delete with configurable behavior
 
-Author: StudyPilot Team
+Author: StudyForge Team
 Version: 1.3.0
 """
 
@@ -41,7 +41,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 
 # ============================================================
-# STUDYPILOT IMPORTS (Level 0-1)
+# STUDYFORGE IMPORTS (Level 0-1)
 # ============================================================
 from config.constants import (
     MODULE_NAMES,

@@ -10,6 +10,7 @@ Layer: Intelligence (Level 5)
 
 import traceback
 from datetime import datetime
+from tools.logger import Result
 from dataclasses import dataclass, field
 from typing import Any, List, Dict, Optional, Set, Tuple
 from collections import defaultdict
@@ -30,14 +31,7 @@ except ImportError:
 MODULE_NAME = "cross_reference_engine"
 
 
-@dataclass
-class Result:
-    """Standardized return object for all operations."""
-    success: bool
-    data: Any = None
-    error: str = ""
-    error_code: str = ""
-    warnings: List[str] = field(default_factory=list)
+
 
 
 @dataclass

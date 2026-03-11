@@ -1,5 +1,5 @@
 """
-StudyPilot Logger Module (M32)
+StudyForge Logger Module (M32)
 ==============================
 Centralized logging system that writes to both console and database.
 Provides the standardized Result dataclass used by ALL modules.
@@ -9,7 +9,7 @@ Note: M20 (db_manager) is injected AFTER initialization.
       Logger starts in console-only mode, then upgrades to DB+console.
 
 Layer: Foundation (Level 1)
-Author: StudyPilot Team
+Author: StudyForge Team
 Version: 1.3.0
 """
 
@@ -26,7 +26,7 @@ from typing import Any, Dict, List, Optional, Union
 
 
 # ============================================================
-# STUDYPILOT IMPORTS (Level 0 only)
+# STUDYFORGE IMPORTS (Level 0 only)
 # ============================================================
 from config.constants import (
     MODULE_NAMES,
@@ -51,7 +51,7 @@ MODULE_ID = "M32"
 @dataclass
 class Result:
     """
-    Standardized return object for all operations across StudyPilot.
+    Standardized return object for all operations across StudyForge.
 
     Every function that performs an operation (create, update, delete,
     import, export, etc.) returns a Result object. Pure getters may
@@ -144,7 +144,7 @@ CONSOLE_DIM = "\033[2m"
 
 class AppLogger:
     """
-    Centralized logging system for StudyPilot.
+    Centralized logging system for StudyForge.
 
     Operates in two modes:
     1. Console-only mode (before DB is available)
